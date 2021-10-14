@@ -1,0 +1,52 @@
+body{
+    background-color: #E9E7D8;
+}
+
+form{
+    border-radius: 0px;
+    background-color: #C2C2C2;
+    margin: 15vh auto;
+    width: 400px;
+    padding: 4px;
+    border: 3px outset #CCC;
+
+    /*box-shadow: 3px 3px 3px rgb(68, 67, 67);*/
+}
+label{
+    
+    display: inline-block;
+    width: 300px;
+}
+#botaolink:link, a:visited {
+    background-color:rgb(239, 239, 239);
+    color: black;
+    padding: 0px 10px;
+	border:0.01vh solid rgb(79,79,79);
+	border-radius:0.2vh;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  #botaolink:hover, a:active {
+    background-color: rgb(229,229,229);
+  }
+  h2
+{
+	margin:2px;
+}
+
+.window
+{
+	background-color: #C2C2C2;
+	border:3px outset #CCC;
+	margin:0 auto;
+}
+.title-bar {
+    align-items: center;
+	color:white;
+    background: linear-gradient(90deg,navy,#1084d0);
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 3px 4px 3px;
+}

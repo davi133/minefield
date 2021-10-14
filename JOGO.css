@@ -1,0 +1,184 @@
+body{
+	background-color: #E9E7D8;
+	font-size:120%;
+}
+
+ul{
+	background-color: #C2C2C2;
+	border: 2px outset #CCC;
+	margin:0;
+	padding:0;
+	font-size:25px;
+	list-style-type: none;
+	text-align: center;
+	overflow: hidden;
+	display: inline;
+}
+
+li {
+	display: inline;
+	}
+
+li a {
+		padding: 2px 10px;
+		display: inline-block;
+		color: black;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		border: 2px outset #CCC;	
+		
+	}
+
+li a:hover {
+	background-color:#6ab0fc;
+	  display: inline-block;
+}
+
+#menu{
+
+	 font-weight: bolder;
+	 display: flex;
+	 justify-content: center;
+
+}
+
+h2
+{
+	margin:2px;
+}
+
+iframe
+{
+	width:605px;
+	height:400px;
+}
+
+.window
+{
+	background-color: #C2C2C2;
+	border:3px outset #CCC;
+	margin:0 auto;
+}
+.title-bar {
+    align-items: center;
+	color:white;
+    background: linear-gradient(90deg,navy,#1084d0);
+    display: flex;
+    justify-content: space-between;
+   padding: 4px 3px 4px 3px;
+}
+
+#WrapperConfigGame
+{
+	clear:both;
+}
+
+.side
+{
+	float:left;
+	height:max(85vh, 550px);
+	width:49%;
+	margin:5vh auto;
+}
+
+
+#configWindow
+{
+	width:max(40%,185px);
+	margin:0 auto;
+	padding:4px;
+	margin-top:10vh;
+}
+
+.dim
+{
+	width:5ch;
+}
+
+#gameWindow
+{
+	width:609px;
+	margin:0 auto;
+	padding:4px;
+	margin-top:10vh;
+}
+
+@font-face {
+  font-family: clockFont;
+  src: url(DS-DIGI.TTF);
+}
+
+#timer{
+	
+	font-family:clockFont;
+	font-size:120%;
+	margin:5px;
+	float:left;
+	color:lime;
+	border:3px inset #CCC;
+	background-color:black;
+}
+
+#bombCount{
+	font-family: clockFont;
+	font-size:120%;
+	margin:5px;
+	text-align:right;
+	width:3ch;
+	float:right;
+	color:lime;
+	border:3px inset #CCC;
+	background-color:black;
+}
+
+
+
+
+
+
+#historico{
+	clear:both;
+	width:400px;
+	padding:4px;
+}
+
+
+
+#historico tr{
+		background-color: white;
+		
+}
+
+#historico table{
+	
+	margin:6px;
+	text-align:center;
+	color:black;
+	margin-left: auto;
+	margin-right: auto;
+	background-color:#c4c4c4;
+}	
+	
+#historico table, th, td {
+		border-width:3px;
+		border-style:inset;
+		border-color:#CCC;
+		border-collapse: collapse;
+	}
+
+#botaolink{
+    background-color:rgb(239, 239, 239);
+    color: black;
+    padding: 0px 10px;
+	border:0.01vh solid rgb(79,79,79);
+	border-radius:0.2vh;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+#botaolink:active {
+    background-color: rgb(229,229,229);
+  }
+
