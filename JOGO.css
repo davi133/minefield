@@ -98,7 +98,7 @@ iframe
 
 #gameWindow
 {
-	width:609px;
+	width:700px;
 	margin:0 auto;
 	padding:4px;
 	margin-top:10vh;
@@ -124,7 +124,7 @@ iframe
 	font-family: clockFont;
 	font-size:120%;
 	margin:5px;
-	text-align:right;
+	text-align:left;
 	width:3ch;
 	float:right;
 	color:lime;
@@ -133,7 +133,27 @@ iframe
 }
 
 
+#tileCount{
+	font-family: clockFont;
+	font-size:120%;
+	margin:5px;
+	text-align:left;
+	width:120px;
+	float:right;
+	color:lime;
+	border:3px inset #CCC;
+	background-color:black;
+}
 
+input[type=number] {
+	width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  }
+  input[type=number]:focus {
+	border: 3px solid #555;
+  }
 
 
 
