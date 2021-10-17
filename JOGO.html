@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <title>💣 Play</title>
+    <script src="JOGO.js"></script>
     <link rel="shortcut icon" href="icon.png" type="image/x-icon">
 	<link rel="stylesheet" href="JOGO.css" type="text/css">
 	
@@ -36,25 +37,25 @@
 		Dimensões
 		<br/><br/>
 		<label id ="xaxis" style="font-family: monospace;font-size:120%">X: </label> 
-			<input class="dim" placeholder="10"/>
+			<input id="xaxisInput" class="dim" placeholder="10" type="number"/>
 		<br/>
 		<label id ="yaxis" style="font-family: monospace;font-size:120%">Y: </label> 
-			<input class="dim" placeholder="10"/>
+			<input id="yaxisInput" class="dim" placeholder="10" type="number" />
 		<br/><br/>
 		
 		<label id ="bombNum" >Minas: </label> 
-			<input class="dim" placeholder="10"/>
+			<input class="dim" placeholder="10" id="numBomba" type="number" />
 		
 		<br/><br/>
 		<label for ="dificuldade">Dificuldade: </label>
 		<select name="dificuldade" id="dificuldade">
-			<option>Normal</option>
-			<option>Rivotril</option>
+			<option value="0">Normal</option>
+			<option value="1">Rivotril</option>
 		</select>
 		<br/>
 		<br/>
 	
-		<a id="botaolink" href="aaa.jpg" target="OJogo">Entrar</a>
+		<button onclick="registerEvents();" id="botaolink" target="OJogo">Entrar</button>
 		
 		
 		<br/><br/>
@@ -66,11 +67,12 @@
 		<div class="title-bar">
 			<h2 id = "ModoDeJogo">Campo Minado</h2>
 		</div>
-		<label id = "timer">00:00</label>
+		<div id = "timer" >00:00:00</div>
 		<label id = "bombCount">000</label>
 		
-		<div id ="OJogo"><iframe  src="bbb.jpg" name="OJogo" ></iframe></div>
-		<button>Trapacear</button>
+		<div id ="OJogo"><table id="tabela"></table> </div>
+		<button onclick="mostrarBombas()">Trapacear</button>
+		<button onclick="unshowBombs()">Destrapacear</button>
 	</div>
 	</div>
 	
