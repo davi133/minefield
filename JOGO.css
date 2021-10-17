@@ -1,202 +1,205 @@
-var linhas, colunas, bombas, matriz, tabela;
-function gerarMatriz(l, c) {
-    matriz = [];
-    for (var i = 0; i < l; i++) {
-        matriz[i] = new Array(c).fill(0);
-    }
-    console.log(matriz);
-}
-function gerarTabela(l, c) {
-    gerarMatriz(l, c);
-    var str = "";
-    for (var i = 0; i < l; i++) {
-        str += "<tr>";
-        for (var j = 0; j < c; j++) {
-            str += "<td class='blocked'></td>";
-        }
-        str += "</tr>";
-    }
-    tabela.innerHTML = str;
-}
-function mostrarMatriz() {
-    for (var i = 0; i < linhas; i++) {
-        for (var j = 0; j < colunas; j++) {
-            if (matriz[i][j] === -1) {
-                tabela.rows[i].cells[j].innerHTML = "&#128163;";
-            } else {
-                tabela.rows[i].cells[j].innerHTML = matriz[i][j];
-            }
-        }
-    }
-}
-function gerarBombas() {
-    for (var i = 0; i < bombas;) {
-        var linha = Math.floor((Math.random() * linhas));
-        var coluna = Math.floor((Math.random() * colunas));
-        if (matriz[linha][coluna] === 0) {
-            matriz[linha][coluna] = -1;
-            i++;
-        }
-    }
-}
-function gerarNumero(l, c) {
-    var count = 0;
-    for (var i = l - 1; i <= l + 1; i++) {
-        for (var j = c - 1; j <= c + 1; j++) {
-            if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
-                if (matriz[i][j] === -1) {
-                    count++;
-                }
-            }
-        }
-    }
-    matriz[l][c] = count;
-}
-function gerarNumeros() {
-    for (var i = 0; i < linhas; i++) {
-        for (var j = 0; j < colunas; j++) {
-            if (matriz[i][j] !== -1) {
-                gerarNumero(i, j);
-            }
-        }
-    }
-}
-function bandeira(event) {
-    var cell = event.target;
-    var linha = cell.parentNode.rowIndex;
-    var coluna = cell.cellIndex;
-    if (cell.className === "blocked") {
-        cell.className = "flag";
-        cell.innerHTML = "&#128681;";//&#9873;
-    } else if (cell.className === "flag") {
-        cell.className = "blocked";
-        cell.innerHTML = "";
-    }
-    return false;
-}
-function init() {
- 
-    tabela = document.getElementById("tabela");
-    tabela.onclick = verificar;
-    tabela.oncontextmenu = bandeira;
-    var diff = document.getElementById("dificuldade");
-  
-
-
-    switch (parseInt(diff.value)) {
-        case 0:
-            linhas = document.getElementById("xaxisInput").value*1;
-            colunas = document.getElementById("yaxisInput").value*1;
-            bombas = document.getElementById("numBomba").value*1;
-            break;
-        case 1:
-           linhas = document.getElementById("xaxisInput").value*1;
-            colunas = document.getElementById("yaxisInput").value*1;
-            bombas = document.getElementById("numBomba").value*1;
-            break;
-    }
-
-
-
-    if (bombas > linhas*colunas){
-
-		bombas = linhas* colunas;
-	}  
-    
-    gerarTabela(linhas, colunas);
-    gerarBombas();
-    gerarNumeros();
-    //    mostrarMatriz();
-}
-function limparCelulas(l, c) {
-    for (var i = l - 1; i <= l + 1; i++) {
-        for (var j = c - 1; j <= c + 1; j++) {
-            if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
-                var cell = tabela.rows[i].cells[j];
-                if (cell.className !== "blank") {
-                    switch (matriz[i][j]) {
-                        case -1:
-                            break;
-                        case 0:
-                            cell.innerHTML = "";
-                            cell.className = "blank";
-                            limparCelulas(i, j);
-                            break;
-                        default:
-                            cell.innerHTML = matriz[i][j];
-                            cell.className = "n" + matriz[i][j];
-                    }
-                }
-            }
-        }
-    }
+body{
+	background-color: #E9E7D8;
+	font-size:120%;
 }
 
-function mostrarBombas() {
-    for (var i = 0; i < linhas; i++) {
-        for (var j = 0; j < colunas; j++) {
-            if (matriz[i][j] === -1) {
-                var cell = tabela.rows[i].cells[j];
-                cell.innerHTML = "&#128163;";
-              //  cell.className = "blank";
-            }
-        }
-    }
+ul{
+	background-color: #C2C2C2;
+	border: 2px outset #CCC;
+	margin:0;
+	padding:0;
+	font-size:25px;
+	list-style-type: none;
+	text-align: center;
+	overflow: hidden;
+	display: inline;
 }
 
+li {
+	display: inline;
+	}
 
-function unshowBombs(){
+li a {
+		padding: 2px 10px;
+		display: inline-block;
+		color: black;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		border: 2px outset #CCC;	
+		
+	}
 
- for (var i = 0; i < linhas; i++) {
-        for (var j = 0; j < colunas; j++) {
-            if (matriz[i][j] === -1) {
-                var cell = tabela.rows[i].cells[j];
-                cell.innerHTML = ' ';
-              //  cell.className = "blank";
-            }
-        }
-    }
+li a:hover {
+	background-color:#6ab0fc;
+	  display: inline-block;
+}
+
+#menu{
+
+	 font-weight: bolder;
+	 display: flex;
+	 justify-content: center;
 
 }
 
-function verificar(event) {
-    var cell = event.target;
-    if (cell.className !== "flag") {
-        var linha = cell.parentNode.rowIndex;
-        var coluna = cell.cellIndex;
-        switch (matriz[linha][coluna]) {
-            case -1:
-                mostrarBombas();
-                cell.style.backgroundColor = "red";
-                tabela.onclick = undefined;
-                tabela.oncontextmenu = undefined;
-                alert("Você perdeu!");
-                init();
-                break;
-            case 0:
-                limparCelulas(linha, coluna);
-                break;
-            default:
-                cell.innerHTML = matriz[linha][coluna];
-                cell.className = "n" + matriz[linha][coluna];
-        }
-        fimDeJogo();
-    }
+h2
+{
+	margin:2px;
 }
-function fimDeJogo() {
-    var cells = document.querySelectorAll(".blocked, .flag");
-    if (cells.length === bombas) {
-        mostrarBombas();
-        tabela.onclick = undefined;
-        tabela.oncontextmenu = undefined;
-        alert("Você venceu!");
-        init();
-    }
-}
-function registerEvents() {
 
+iframe
+{
+	width:605px;
+	height:400px;
+}
+
+.window
+{
+	background-color: #C2C2C2;
+	border:3px outset #CCC;
+	margin:0 auto;
+}
+.title-bar {
+    align-items: center;
+	color:white;
+    background: linear-gradient(90deg,navy,#1084d0);
+    display: flex;
+    justify-content: space-between;
+   padding: 4px 3px 4px 3px;
+}
+
+#WrapperConfigGame
+{
+	clear:both;
+}
+
+.side
+{
+	float:left;
+	height:max(105vh, 550px);
+	width:49%;
+	margin:5vh auto;
+}
+
+
+#configWindow
+{
+	width:max(40%,185px);
+	margin:0 auto;
+	padding:4px;
+	margin-top:10vh;
+}
+
+.dim
+{
+	width:5ch;
+}
+
+#gameWindow
+{
+	width:609px;
+	margin:0 auto;
+	padding:4px;
+	margin-top:10vh;
+}
+
+@font-face {
+  font-family: clockFont;
+  src: url(DS-DIGI.TTF);
+}
+
+#timer{
 	
-    init();
-    var diff = document.getElementById("dificuldade");
-    diff.onchange = init;
+	font-family:clockFont;
+	font-size:120%;
+	margin:5px;
+	float:left;
+	color:lime;
+	border:3px inset #CCC;
+	background-color:black;
+}
+
+#bombCount{
+	font-family: clockFont;
+	font-size:120%;
+	margin:5px;
+	text-align:right;
+	width:3ch;
+	float:right;
+	color:lime;
+	border:3px inset #CCC;
+	background-color:black;
+}
+
+
+
+
+
+
+#historico{
+	clear:both;
+	width:400px;
+	padding:4px;
+}
+
+
+
+#historico tr{
+		background-color: white;
+		
+}
+
+#historico table{
+	
+	margin:6px;
+	text-align:center;
+	color:black;
+	margin-left: auto;
+	margin-right: auto;
+	background-color:#c4c4c4;
+}	
+	
+#historico table, th, td {
+		border-width:3px;
+		border-style:inset;
+		border-color:#CCC;
+		border-collapse: collapse;
+	}
+
+#botaolink{
+    background-color:rgb(239, 239, 239);
+    color: black;
+    padding: 0px 10px;
+	border:0.01vh solid rgb(79,79,79);
+	border-radius:0.2vh;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+#botaolink:active {
+    background-color: rgb(229,229,229);
+  }
+
+
+
+.blocked {
+
+width: 50px;
+height: 50 px;
+background: lightgray;    
+
+
+}
+
+#tabela {
+    margin: 1em auto;
+    border-collapse: collapse;
+}
+#tabela td {
+    border: 1px solid black;
+    width: 30px;
+    height: 30px;
+    text-align: center;
 }
