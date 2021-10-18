@@ -1,10 +1,14 @@
 var linhas, colunas, bombas, matriz, tabela;
+
+var dimensao = 0;
+var dificuldade;
+
 function gerarMatriz(l, c) {
     matriz = [];
     for (var i = 0; i < l; i++) {
         matriz[i] = new Array(c).fill(0);
     }
-    console.log(matriz);
+    //console.log(matriz);
 }
 function gerarTabela(l, c) {
     gerarMatriz(l, c);
@@ -75,34 +79,34 @@ function bandeira(event) {
     return false;
 }
 function init() {
- 
+    reset();
     tabela = document.getElementById("tabela");
     tabela.onclick = verificar;
     tabela.oncontextmenu = bandeira;
     var diff = document.getElementById("dificuldade");
-  
+    let pMinas = 0;
+    linhas = document.getElementById("xaxisInput").value * 1;
+    colunas = document.getElementById("yaxisInput").value * 1;
+
+    pMinas = document.getElementById("numBomba").value * 1;
+    if (pMinas > 30)
+        pMinas = 30;
+    if (pMinas < 10)
+        pMinas = 10;
+    bombas = linhas * colunas * pMinas / 100;
+    document.getElementById('tileCount').innerText = "minas: 0" + bombas;
 
 
     switch (parseInt(diff.value)) {
+
         case 0:
-            linhas = document.getElementById("xaxisInput").value*1;
-            colunas = document.getElementById("yaxisInput").value*1;
-            bombas = document.getElementById("numBomba").value*1;
+
             break;
         case 1:
-           linhas = document.getElementById("xaxisInput").value*1;
-            colunas = document.getElementById("yaxisInput").value*1;
-            bombas = document.getElementById("numBomba").value*1;
+
             break;
     }
 
-
-
-    if (bombas > linhas*colunas){
-
-		bombas = linhas* colunas;
-	}  
-    
     gerarTabela(linhas, colunas);
     gerarBombas();
     gerarNumeros();
@@ -138,21 +142,21 @@ function mostrarBombas() {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
                 cell.innerHTML = "&#128163;";
-              //  cell.className = "blank";
+                //  cell.className = "blank";
             }
         }
     }
 }
 
 
-function unshowBombs(){
+function unshowBombs() {
 
- for (var i = 0; i < linhas; i++) {
+    for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
                 cell.innerHTML = ' ';
-              //  cell.className = "blank";
+                //  cell.className = "blank";
             }
         }
     }
@@ -160,6 +164,7 @@ function unshowBombs(){
 }
 
 function verificar(event) {
+    start();
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
@@ -170,6 +175,7 @@ function verificar(event) {
                 cell.style.backgroundColor = "red";
                 tabela.onclick = undefined;
                 tabela.oncontextmenu = undefined;
+                pause();
                 alert("Você perdeu!");
                 init();
                 break;
@@ -180,6 +186,7 @@ function verificar(event) {
                 cell.innerHTML = matriz[linha][coluna];
                 cell.className = "n" + matriz[linha][coluna];
         }
+
         fimDeJogo();
     }
 }
@@ -189,14 +196,28 @@ function fimDeJogo() {
         mostrarBombas();
         tabela.onclick = undefined;
         tabela.oncontextmenu = undefined;
+        pause();
         alert("Você venceu!");
         init();
     }
 }
 function registerEvents() {
-
-	
     init();
     var diff = document.getElementById("dificuldade");
     diff.onchange = init;
 }
+
+
+
+function setDificuldade() {
+    let select = document.getElementById('dificuldade');
+    let option = select.options[select.selectedIndex];
+    dificuldade = option.value;
+
+}
+
+function setDimensao() {
+    linhas = document.querySelector('#x').value;
+    colunas = document.querySelector('#y').value;
+}
+
