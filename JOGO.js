@@ -3,6 +3,73 @@ var linhas, colunas, bombas, matriz, tabela;
 var dimensao = 0;
 var dificuldade;
 
+"use strict";
+var minute = 0;
+var second = 0;
+var millisecond = 0;
+var cron;
+var pontuacao;
+
+
+
+function start() {
+    pause();
+    cron = setInterval(function timer() {
+        if ((millisecond += 10) == 1000) {
+            millisecond = 0;
+            second++;
+        }
+        if (second == 60) {
+            second = 0;
+            minute++;
+        }
+        document.getElementById('minutes').innerText = returnData(minute);
+        document.getElementById('seconds').innerText = returnData(second);
+        document.getElementById('milliseconds').innerText = returnData(millisecond);
+    }, 10);
+}
+
+function startT(input) {
+    pause();
+    var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
+    cron = setInterval(function () {
+
+        millisecond = start - Date.now();
+
+        second = parseInt(millisecond / 1000);
+        minute = parseInt(second / 60);
+        second = second - minute * 60;
+
+        millisecond = millisecond - (minute * 60000);
+        millisecond -= second * 1000;
+
+        document.getElementById('minutes').innerText = returnData(minute);
+        document.getElementById('seconds').innerText = returnData(second);
+        document.getElementById('milliseconds').innerText = returnData(millisecond);
+
+    }, 10);
+}
+
+function returnData(input) {
+    return input > 10 ? input : `0${input}`;
+}
+
+function pause() {
+    clearInterval(cron);
+}
+function reset() {
+    pause();
+    minute = 0;
+    second = 0;
+    millisecond = 0;
+    document.getElementById('minutes').innerText = '00';
+    document.getElementById('seconds').innerText = '00';
+    document.getElementById('milliseconds').innerText = '000';
+}
+
+
+
+
 function gerarMatriz(l, c) {
     matriz = [];
     for (var i = 0; i < l; i++) {
@@ -83,7 +150,7 @@ function init() {
     tabela = document.getElementById("tabela");
     tabela.onclick = verificar;
     tabela.oncontextmenu = bandeira;
-    var diff = document.getElementById("dificuldade");
+    dificuldade = document.getElementById("dificuldade");
     let pMinas = 0;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
@@ -93,11 +160,12 @@ function init() {
         pMinas = 30;
     if (pMinas < 10)
         pMinas = 10;
-    bombas = linhas * colunas * pMinas / 100;
+    bombas = parseInt(linhas * colunas * pMinas / 100);
     document.getElementById('tileCount').innerText = "minas: 0" + bombas;
 
 
-    switch (parseInt(diff.value)) {
+
+    switch (parseInt(dificuldade.value)) {
 
         case 0:
 
@@ -164,7 +232,14 @@ function unshowBombs() {
 }
 
 function verificar(event) {
-    start();
+    console.log(dificuldade.value);
+    if (parseInt(dificuldade.value) == 0)
+        start();
+    else {
+        let tempo = bombas * 730 + 52700;
+        startT(tempo);
+    }
+
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
@@ -206,18 +281,3 @@ function registerEvents() {
     var diff = document.getElementById("dificuldade");
     diff.onchange = init;
 }
-
-
-
-function setDificuldade() {
-    let select = document.getElementById('dificuldade');
-    let option = select.options[select.selectedIndex];
-    dificuldade = option.value;
-
-}
-
-function setDimensao() {
-    linhas = document.querySelector('#x').value;
-    colunas = document.querySelector('#y').value;
-}
-
