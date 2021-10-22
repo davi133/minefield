@@ -11,6 +11,13 @@ function start() {
             milisegundos = 0;
             segundos++;
         }
+
+
+	 
+        if (second==5 && mostra){
+
+            unshowBombs();
+        }   
         if (segundos == 60) {
             segundos = 0;
             minutos++;
@@ -215,6 +222,8 @@ function limparCelulas(l, c) {
 }
 
 function mostrarBombas() {
+
+	mostra = true;	
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
