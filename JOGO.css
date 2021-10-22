@@ -214,6 +214,7 @@ background: lightgray;
 }
 
 #tabela {
+	width: auto;
     margin: 1em auto;
     border-collapse: collapse;
 }

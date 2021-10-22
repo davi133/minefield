@@ -1,4 +1,4 @@
-var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade;
+var cell, linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade;
 
 
 "use strict";
@@ -14,10 +14,6 @@ function start() {
 
 
 	 
-        if (second==5 && mostra){
-
-            unshowBombs();
-        }   
         if (segundos == 60) {
             segundos = 0;
             minutos++;
@@ -34,7 +30,7 @@ function startT(input) {
     cron = setInterval(function () {
 
         milisegundos = start - Date.now();
-        if (milisegundos < 10) {
+        if (milisegundos < 0) {
             mostrarBombas();
             cell.style.backgroundColor = "red";
             tabela.onclick = undefined;
@@ -142,7 +138,7 @@ function gerarNumeros() {
     }
 }
 function bandeira(event) {
-    var cell = event.target;
+    cell = event.target;
     var linha = cell.parentNode.rowIndex;
     var coluna = cell.cellIndex;
     if (cell.className === "blocked") {
@@ -154,6 +150,8 @@ function bandeira(event) {
     }
     return false;
 }
+
+
 function init() {
     reset();
     tabela = document.getElementById("tabela");
@@ -176,7 +174,7 @@ function init() {
     if (parseInt(dificuldade.value) == 0)
         start();
     else {
-        let tempo = bombas * 730 + 2700;
+        let tempo = bombas * 730 + 28000;
         startT(tempo);
     }
 
@@ -287,9 +285,4 @@ function fimDeJogo() {
         alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
         init();
     }
-}
-function registerEvents() {
-    init();
-    var diff = document.getElementById("dificuldade");
-    diff.onchange = init;
 }
