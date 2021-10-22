@@ -98,7 +98,7 @@ iframe
 
 #gameWindow
 {
-	width:700px;
+	width:auto;
 	margin:0 auto;
 	padding:4px;
 	margin-top:10vh;
@@ -214,6 +214,7 @@ background: lightgray;
 }
 
 #tabela {
+	width: 700px;
     margin: 1em auto;
     border-collapse: collapse;
 }
