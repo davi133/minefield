@@ -30,7 +30,11 @@ function startT(input) {
     cron = setInterval(function () {
 
         milisegundos = start - Date.now();
+<<<<<<< Updated upstream
         if (milisegundos < 0) {
+=======
+        if (milisegundos <= 0) {
+>>>>>>> Stashed changes
             mostrarBombas();
             cell.style.backgroundColor = "red";
             tabela.onclick = undefined;
