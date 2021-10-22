@@ -77,7 +77,7 @@ iframe
 .side
 {
 	float:left;
-	height:max(105vh, 550px);
+	height:max(85vh, 550px);
 	width:49%;
 	margin:5vh auto;
 }
@@ -98,7 +98,7 @@ iframe
 
 #gameWindow
 {
-	width:auto;
+	width:609px;
 	margin:0 auto;
 	padding:4px;
 	margin-top:10vh;
@@ -124,7 +124,7 @@ iframe
 	font-family: clockFont;
 	font-size:120%;
 	margin:5px;
-	text-align:left;
+	text-align:right;
 	width:3ch;
 	float:right;
 	color:lime;
@@ -133,27 +133,7 @@ iframe
 }
 
 
-#tileCount{
-	font-family: clockFont;
-	font-size:120%;
-	margin:5px;
-	text-align:left;
-	width:120px;
-	float:right;
-	color:lime;
-	border:3px inset #CCC;
-	background-color:black;
-}
 
-input[type=number] {
-	width: 100%;
-  padding: 12px 20px;
-  margin: 8px 0;
-  box-sizing: border-box;
-  }
-  input[type=number]:focus {
-	border: 3px solid #555;
-  }
 
 
 
@@ -202,25 +182,3 @@ input[type=number] {
     background-color: rgb(229,229,229);
   }
 
-
-
-.blocked {
-
-width: 50px;
-height: 50 px;
-background: lightgray;    
-
-
-}
-
-#tabela {
-	width: 700px;
-    margin: 1em auto;
-    border-collapse: collapse;
-}
-#tabela td {
-    border: 1px solid black;
-    width: 30px;
-    height: 30px;
-    text-align: center;
-}
