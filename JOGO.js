@@ -1,39 +1,23 @@
-var linhas, colunas, bombas, matriz, tabela;
+var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade;
 
-var dimensao = 0;
-var dificuldade;
 
 "use strict";
-var minute = 0;
-var second = 0;
-var millisecond = 0;
-var cron;
-var pontuacao;
-
 
 
 function start() {
     pause();
     cron = setInterval(function timer() {
-        if ((millisecond += 10) == 1000) {
-            millisecond = 0;
-            second++;
-
-
-
+        if ((milisegundos += 10) == 1000) {
+            milisegundos = 0;
+            segundos++;
         }
-
-        if (second==5 && mostra){
-
-            unshowBombs();
+        if (segundos == 60) {
+            segundos = 0;
+            minutos++;
         }
-        if (second == 60) {
-            second = 0;
-            minute++;
-        }
-        document.getElementById('minutes').innerText = returnData(minute);
-        document.getElementById('seconds').innerText = returnData(second);
-        document.getElementById('milliseconds').innerText = returnData(millisecond);
+        document.getElementById('minutes').innerText = returnData(minutos);
+        document.getElementById('seconds').innerText = returnData(segundos);
+        document.getElementById('milliseconds').innerText = returnData(milisegundos);
     }, 10);
 }
 
@@ -42,10 +26,8 @@ function startT(input) {
     var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
     cron = setInterval(function () {
 
-
-        millisecond = start - Date.now();
-
-           if (milisegundos < 10) {
+        milisegundos = start - Date.now();
+        if (milisegundos < 10) {
             mostrarBombas();
             cell.style.backgroundColor = "red";
             tabela.onclick = undefined;
@@ -55,17 +37,16 @@ function startT(input) {
             init();
         }
 
-        
-        second = parseInt(millisecond / 1000);
-        minute = parseInt(second / 60);
-        second = second - minute * 60;
+        segundos = parseInt(milisegundos / 1000);
+        minutos = parseInt(segundos / 60);
+        segundos = segundos - minutos * 60;
 
-        millisecond = millisecond - (minute * 60000);
-        millisecond -= second * 1000;
+        milisegundos = milisegundos - (minutos * 60000);
+        milisegundos -= segundos * 1000;
 
-        document.getElementById('minutes').innerText = returnData(minute);
-        document.getElementById('seconds').innerText = returnData(second);
-        document.getElementById('milliseconds').innerText = returnData(millisecond);
+        document.getElementById('minutes').innerText = returnData(minutos);
+        document.getElementById('seconds').innerText = returnData(segundos);
+        document.getElementById('milliseconds').innerText = returnData(milisegundos);
 
     }, 10);
 }
@@ -79,9 +60,9 @@ function pause() {
 }
 function reset() {
     pause();
-    minute = 0;
-    second = 0;
-    millisecond = 0;
+    minutos = 0;
+    segundos = 0;
+    milisegundos = 0;
     document.getElementById('minutes').innerText = '00';
     document.getElementById('seconds').innerText = '00';
     document.getElementById('milliseconds').innerText = '000';
@@ -120,6 +101,7 @@ function mostrarMatriz() {
         }
     }
 }
+
 function gerarBombas() {
     for (var i = 0; i < bombas;) {
         var linha = Math.floor((Math.random() * linhas));
@@ -156,7 +138,6 @@ function bandeira(event) {
     var cell = event.target;
     var linha = cell.parentNode.rowIndex;
     var coluna = cell.cellIndex;
-
     if (cell.className === "blocked") {
         cell.className = "flag";
         cell.innerHTML = "&#128681;";//&#9873;
@@ -183,6 +164,14 @@ function init() {
         pMinas = 10;
     bombas = parseInt(linhas * colunas * pMinas / 100);
     document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+
+    console.log(dificuldade.value);
+    if (parseInt(dificuldade.value) == 0)
+        start();
+    else {
+        let tempo = bombas * 730 + 2700;
+        startT(tempo);
+    }
 
 
 
@@ -226,8 +215,6 @@ function limparCelulas(l, c) {
 }
 
 function mostrarBombas() {
-    mostra = true;
-
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
@@ -255,14 +242,7 @@ function unshowBombs() {
 }
 
 function verificar(event) {
-    console.log(dificuldade.value);
-    if (parseInt(dificuldade.value) == 0)
-        start();
-    else {
-        let tempo = bombas * 730 + 52700;
-        startT(tempo);
-    }
-
+    
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
@@ -274,7 +254,7 @@ function verificar(event) {
                 tabela.onclick = undefined;
                 tabela.oncontextmenu = undefined;
                 pause();
-                alert("Você perdeu!");
+                alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
                 init();
                 break;
             case 0:
@@ -295,7 +275,7 @@ function fimDeJogo() {
         tabela.onclick = undefined;
         tabela.oncontextmenu = undefined;
         pause();
-        alert("Você venceu!");
+        alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
         init();
     }
 }
