@@ -250,9 +250,10 @@ input[type=number] {
 	border-color:#CCC  
 }
 
-.flag
+.revelado
 {
 	background-color: #AAA;
+	color: #AAA;
 	text-align: center;
 	font-size: 79%;
 	width: 26px;
@@ -263,6 +264,33 @@ input[type=number] {
 	border-top-style: none;
 	border-left-style: none;
 	border-color:black;
+}
+
+.blank
+{
+	background-color: #AAA;
+	color: #AAA;
+	text-align: center;
+	font-size: 79%;
+	width: 26px;
+	height: 26px;
+	border-width:1px;
+	
+	border-style:solid;
+	border-top-style: none;
+	border-left-style: none;
+	border-color:black;
+}
+
+.flag
+{
+	text-align: center;
+	font-size: 79%;
+	width: 21px;
+	height: 21px;
+	border-width:3px;
+	border-style:outset;
+	border-color:#CCC  
 }
 
 .n1 {
@@ -289,3 +317,4 @@ input[type=number] {
 .n8 {
     color: tomato;
 }
+

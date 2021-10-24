@@ -241,13 +241,14 @@ function limparCelulas(l, c) {
                         case -1:
                             break;
                         case 0:
-                            cell.innerHTML = "";
+                            cell.innerHTML = "0";
                             cell.className = "blank";
                             limparCelulas(i, j);
                             break;
                         default:
                             cell.innerHTML = matriz[i][j];
                             cell.className = "n" + matriz[i][j];
+                            cell.classList.add("revelado");
                     }
                 }
             }
@@ -299,11 +300,15 @@ function verificar(event) {
                 document.getElementById('bombCount').innerText = "Pontos: 010";
                 break;
             case 0:
+                cell.innerHTML = matriz[linha][coluna];
+                cell.className = "n" + matriz[linha][coluna];
+                cell.classList.add("blank");
                 limparCelulas(linha, coluna);
                 break;
             default:
                 cell.innerHTML = matriz[linha][coluna];
                 cell.className = "n" + matriz[linha][coluna];
+                cell.classList.add("revelado");
         }
 
         fimDeJogo();
