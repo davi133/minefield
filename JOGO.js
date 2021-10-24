@@ -323,3 +323,12 @@ function registerEvents() {
     var diff = document.getElementById("dificuldade");
     diff.onchange = init;
 }
+
+
+function clampInput(inp, min,max)
+{
+    if (inp.value <min)
+        inp.value=min;
+    else if (inp.value >max)
+        inp.value=max;
+}
