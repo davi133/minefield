@@ -263,7 +263,7 @@ input[type=number] {
 	border-style:solid;
 	border-top-style: none;
 	border-left-style: none;
-	border-color:black;
+	border-color:#666;
 }
 
 .blank
@@ -279,7 +279,7 @@ input[type=number] {
 	border-style:solid;
 	border-top-style: none;
 	border-left-style: none;
-	border-color:black;
+	border-color:#666;
 }
 
 .flag
