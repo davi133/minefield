@@ -10,11 +10,11 @@ function start() {
             milisegundos = 0;
             segundos++;
         }
-   
-        if (segundos==5 && mostra){
+
+        if (segundos == 5 && mostra) {
 
             unshowBombs();
-        }   
+        }
         if (segundos == 60) {
             segundos = 0;
             minutos++;
@@ -31,11 +31,11 @@ function startT(input) {
     cron = setInterval(function () {
 
         milisegundos = start - Date.now();
-        if (milisegundos <2 ) {
-            
+        if (milisegundos < 2) {
+
             mostrarBombas();
             tabela.onclick = undefined;
-            tabela.oncontextmenu = undefined;  
+            tabela.oncontextmenu = undefined;
             alert("Você perdeu!\n O cronômetro zerou!");
             document.getElementById('bombCount').innerText = "Pontos: 010";
             milisegundos = 0;
@@ -54,7 +54,7 @@ function startT(input) {
         document.getElementById('seconds').innerText = returnData(segundos);
         document.getElementById('milliseconds').innerText = returnData(milisegundos);
 
-        if (returnData(milisegundos) == 509  && mostra){
+        if (returnData(milisegundos) == 509 && mostra) {
 
             unshowBombs();
         }
@@ -76,7 +76,7 @@ function reset() {
     milisegundos = 0;
     document.getElementById('minutes').innerText = '00';
     document.getElementById('seconds').innerText = '00';
-    document.getElementById('milliseconds').innerText = '000';
+    document.getElementById('milliseconds').innerText = '0000';
 }
 
 
@@ -149,11 +149,11 @@ function bandeira(event) {
     if (cell.className === "blocked") {
         cell.className = "flag";
         cell.innerHTML = "&#128681;";
-        if(bombas != 0){
+        if (bombas != 0) {
             bombas -= 1;
             document.getElementById('tileCount').innerText = "minas: 0" + bombas;
         }
-        else{
+        else {
             alert("Maximo de bandeiras atingido!");
             cell.className = "blocked";
             cell.innerHTML = "";
@@ -161,9 +161,9 @@ function bandeira(event) {
     } else if (cell.className === "flag") {
         cell.className = "blocked";
         cell.innerHTML = "";
-        if(bombas <= auxBombas){
-        bombas += 1; 
-        document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+        if (bombas <= auxBombas) {
+            bombas += 1;
+            document.getElementById('tileCount').innerText = "minas: 0" + bombas;
         }
     }
     return false;
@@ -174,60 +174,62 @@ function init() {
     colunas = document.getElementById("yaxisInput").value * 1;
     pMinas = document.getElementById("numBomba").value * 1;
 
+    
+    document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
+    document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
 
-if (linhas == null || linhas<=0 || colunas == null|| colunas<=0 || pMinas== null ||pMinas<=0)
-{
-    if(linhas<=0 || linhas==null){
-        alert("Digite o número de Linhas!");
+    if (linhas == null || linhas <= 0 || colunas == null || colunas <= 0 || pMinas == null || pMinas <= 0) {
+        if (linhas <= 0 || linhas == null) {
+            alert("Digite o número de Linhas!");
+        }
+
+        if (colunas <= 0 || colunas == null) {
+            alert("Digite o número de Colunas!");
+        }
+
+
+        if (pMinas <= 0 || pMinas == null) {
+            alert("Digite o número de Minas!");
+        }
+
     }
-
-    if(colunas<=0 || colunas==null){
-    alert("Digite o número de Colunas!");
-    }
-
-
-    if(pMinas<=0 || pMinas==null){
-        alert("Digite o número de Minas!");
-    }
-
-}
-else{
-    reset();
-    document.getElementById('bombCount').innerText = "Pontos: 000";
-    tabela = document.getElementById("tabela");
-    tabela.onclick = verificar;
-    tabela.oncontextmenu = bandeira;
-    dificuldade = document.getElementById("dificuldade");
-    if (pMinas > 30)
-        pMinas = 30;
-    if (pMinas < 10)
-        pMinas = 10;
-    bombas = parseInt(linhas * colunas * pMinas / 100);
-    document.getElementById('tileCount').innerText = "minas: 0" + bombas;
-    auxBombas = parseInt(linhas * colunas * pMinas / 100);
-    if (parseInt(dificuldade.value) == 0)
-        start();
     else {
-        let tempo = bombas * 730 + 2700;
-        startT(tempo);
+        reset();
+        document.getElementById('bombCount').innerText = "Pontos: 000";
+        tabela = document.getElementById("tabela");
+        tabela.onclick = verificar;
+        tabela.oncontextmenu = bandeira;
+        dificuldade = document.getElementById("dificuldade");
+        if (pMinas > 30)
+            pMinas = 30;
+        if (pMinas < 10)
+            pMinas = 10;
+        bombas = parseInt(linhas * colunas * pMinas / 100);
+        document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+        auxBombas = parseInt(linhas * colunas * pMinas / 100);
+        if (parseInt(dificuldade.value) == 0)
+            start();
+        else {
+            let tempo = bombas * 730 + 2700;
+            startT(tempo);
+        }
+
+
+
+        switch (parseInt(dificuldade.value)) {
+
+            case 0:
+
+                break;
+            case 1:
+
+                break;
+        }
+
+        gerarTabela(linhas, colunas);
+        gerarBombas();
+        gerarNumeros();
     }
-
-
-
-    switch (parseInt(dificuldade.value)) {
-
-        case 0:
-
-            break;
-        case 1:
-
-            break;
-    }
-
-    gerarTabela(linhas, colunas);
-    gerarBombas();
-    gerarNumeros();
-}
 }
 function limparCelulas(l, c) {
     for (var i = l - 1; i <= l + 1; i++) {
@@ -255,7 +257,7 @@ function limparCelulas(l, c) {
 
 function mostrarBombas() {
 
-    mostra = true;  
+    mostra = true;
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
@@ -281,7 +283,7 @@ function unshowBombs() {
 }
 
 function verificar(event) {
-    
+
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
@@ -325,10 +327,20 @@ function registerEvents() {
 }
 
 
-function clampInput(inp, min,max)
+function clampInput(inp, min, max) {
+    if (inp.value < min)
+        inp.value = min;
+    else if (inp.value > max)
+        inp.value = max;
+    else {
+        inp.value = Math.floor(inp.value)
+    }
+}
+
+function adjustGameWindow()
 {
-    if (inp.value <min)
-        inp.value=min;
-    else if (inp.value >max)
-        inp.value=max;
+    linhas = document.getElementById("xaxisInput").value * 1;
+    colunas = document.getElementById("yaxisInput").value * 1;
+    document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
+    document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
 }

@@ -12,7 +12,7 @@
 
 </head>
 
-<body>
+<body onload = "adjustGameWindow()">
 
 	<nav id="menu">
 		<ul>
@@ -73,13 +73,13 @@
 							<span id="seconds">00</span>:
 							<span id="milliseconds">0000</span>
 						</label>
-						<label id="tileCount">Minas: 0000</label>
-						<label id="bombCount" style="width: 120px;">Pontos: 000</label>
+						<label id="tileCount" class ="counter">Minas: 000</label>
+						<label id="bombCount" class ="counter" style="width: 120px;display: none;">Pontos: 000</label>
 
 
 
 					</form>
-					<button type="button" id="pauseButton" onclick="pause()">pausar</button>
+					<button type="button" id="pauseButton" onclick="pause()" style="display: none;">pausar</button>
 					<button type="button" id="resetButton" onclick="reset()">Reset</button>
 
 				</div>

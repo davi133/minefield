@@ -121,6 +121,7 @@ iframe
 
 #timer{
 	
+	width: 168px;
 	font-family:clockFont;
 	font-size:120%;
 	margin:5px;
@@ -130,25 +131,32 @@ iframe
 	background-color:black;
 }
 
-#bombCount{
+.counter{
 	font-family: clockFont;
 	font-size:120%;
 	margin:5px;
-	text-align:left;
-	width:3ch;
+	text-align:right;
+	width: 102px;
+	
 	float:right;
 	color:lime;
 	border:3px inset #CCC;
 	background-color:black;
 }
 
-#trapacaBotao
+/*#trapacaBotao
 {
 	position:absolute; 
 	bottom:5px;
 	left:5px;
+}*/
+
+#resetButton
+{
+	margin: 8px auto;
 }
-#tileCount{
+
+/*#tileCount{
 	font-family: clockFont;
 	font-size:120%;
 	margin:5px;
@@ -158,7 +166,7 @@ iframe
 	color:lime;
 	border:3px inset #CCC;
 	background-color:black;
-}
+}*/
 
 input[type=number] {
 	width: 100%;
@@ -219,25 +227,42 @@ input[type=number] {
 
 
 
-.blocked {
-
-width: 50px;
-height: 50px;
-background: lightgray;    
-
-
-}
 
 #tabela {
-	width: auto;
-    margin: 1em auto;
-    border-collapse: collapse;
+	font-family:Arial, Helvetica, sans-serif;
+	height: 298px;
+	width: 298px;
+	cursor:pointer;
+	margin:0 auto;
+	border: 4px inset #afafaf;
+	border-spacing: 0px;
 }
-#tabela td {
-    border: 1px solid black;
-    width: 30px;
-    height: 30px;
-    text-align: center;
+
+
+.blocked {
+
+	text-align: center;
+	font-size: 79%;
+	width: 21px;
+	height: 21px;
+	border-width:3px;
+	border-style:outset;
+	border-color:#CCC  
+}
+
+.flag
+{
+	background-color: #AAA;
+	text-align: center;
+	font-size: 79%;
+	width: 26px;
+	height: 26px;
+	border-width:1px;
+	
+	border-style:solid;
+	border-top-style: none;
+	border-left-style: none;
+	border-color:black;
 }
 
 .n1 {
