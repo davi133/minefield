@@ -37,14 +37,14 @@
 				Dimensões
 				<br /><br />
 				<label id="xaxis" style="font-family: monospace;font-size:120%">X: </label>
-				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50" />
+				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50" required/>
 				<br />
 				<label id="yaxis" style="font-family: monospace;font-size:120%">Y: </label>
-				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" />
+				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" required/>
 				<br /><br />
 
 				<label id="bombNum">Minas: </label>
-				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30"/>
+				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" required />
 
 				<br /><br />
 				<label for="dificuldade">Dificuldade: </label>
@@ -55,7 +55,7 @@
 				<br />
 				<br />
 
-				<button onclick="init();" id="botaolink" target="OJogo">Entrar</button>
+				<button onclick="registerEvents();" id="botaolink" target="OJogo">Entrar</button>
 
 
 				<br /><br />
@@ -79,6 +79,8 @@
 
 
 					</form>
+					<button type="button" id="pauseButton" onclick="pause()">pausar</button>
+					<button type="button" id="resetButton" onclick="reset()">Reset</button>
 
 				</div>
 				<div id="OJogo">
