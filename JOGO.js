@@ -1,8 +1,7 @@
-var cell, linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade;
+var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade, auxBombas, mostra;
 
 
 "use strict";
-
 
 function start() {
     pause();
@@ -11,9 +10,11 @@ function start() {
             milisegundos = 0;
             segundos++;
         }
+   
+        if (segundos==5 && mostra){
 
-
-	 
+            unshowBombs();
+        }   
         if (segundos == 60) {
             segundos = 0;
             minutos++;
@@ -30,18 +31,16 @@ function startT(input) {
     cron = setInterval(function () {
 
         milisegundos = start - Date.now();
-<<<<<<< Updated upstream
-        if (milisegundos < 0) {
-=======
-        if (milisegundos <= 0) {
->>>>>>> Stashed changes
+        if (milisegundos <2 ) {
+            
             mostrarBombas();
-            cell.style.backgroundColor = "red";
             tabela.onclick = undefined;
-            tabela.oncontextmenu = undefined;
+            tabela.oncontextmenu = undefined;  
+            alert("Você perdeu!\n O cronômetro zerou!");
+            document.getElementById('bombCount').innerText = "Pontos: 010";
+            milisegundos = 0;
             pause();
-            alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
-            init();
+
         }
 
         segundos = parseInt(milisegundos / 1000);
@@ -54,6 +53,11 @@ function startT(input) {
         document.getElementById('minutes').innerText = returnData(minutos);
         document.getElementById('seconds').innerText = returnData(segundos);
         document.getElementById('milliseconds').innerText = returnData(milisegundos);
+
+        if (returnData(milisegundos) == 509  && mostra){
+
+            unshowBombs();
+        }
 
     }, 10);
 }
@@ -76,14 +80,11 @@ function reset() {
 }
 
 
-
-
 function gerarMatriz(l, c) {
     matriz = [];
     for (var i = 0; i < l; i++) {
         matriz[i] = new Array(c).fill(0);
     }
-    //console.log(matriz);
 }
 function gerarTabela(l, c) {
     gerarMatriz(l, c);
@@ -142,43 +143,72 @@ function gerarNumeros() {
     }
 }
 function bandeira(event) {
-    cell = event.target;
+    var cell = event.target;
     var linha = cell.parentNode.rowIndex;
     var coluna = cell.cellIndex;
     if (cell.className === "blocked") {
         cell.className = "flag";
-        cell.innerHTML = "&#128681;";//&#9873;
+        cell.innerHTML = "&#128681;";
+        if(bombas != 0){
+            bombas -= 1;
+            document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+        }
+        else{
+            alert("Maximo de bandeiras atingido!");
+            cell.className = "blocked";
+            cell.innerHTML = "";
+        }
     } else if (cell.className === "flag") {
         cell.className = "blocked";
         cell.innerHTML = "";
+        if(bombas <= auxBombas){
+        bombas += 1; 
+        document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+        }
     }
     return false;
 }
-
-
 function init() {
+    let pMinas = 0;
+    linhas = document.getElementById("xaxisInput").value * 1;
+    colunas = document.getElementById("yaxisInput").value * 1;
+    pMinas = document.getElementById("numBomba").value * 1;
+
+
+if (linhas == null || linhas<=0 || colunas == null|| colunas<=0 || pMinas== null ||pMinas<=0)
+{
+    if(linhas<=0 || linhas==null){
+        alert("Digite o número de Linhas!");
+    }
+
+    if(colunas<=0 || colunas==null){
+    alert("Digite o número de Colunas!");
+    }
+
+
+    if(pMinas<=0 || pMinas==null){
+        alert("Digite o número de Minas!");
+    }
+
+}
+else{
     reset();
+    document.getElementById('bombCount').innerText = "Pontos: 000";
     tabela = document.getElementById("tabela");
     tabela.onclick = verificar;
     tabela.oncontextmenu = bandeira;
     dificuldade = document.getElementById("dificuldade");
-    let pMinas = 0;
-    linhas = document.getElementById("xaxisInput").value * 1;
-    colunas = document.getElementById("yaxisInput").value * 1;
-
-    pMinas = document.getElementById("numBomba").value * 1;
     if (pMinas > 30)
         pMinas = 30;
     if (pMinas < 10)
         pMinas = 10;
     bombas = parseInt(linhas * colunas * pMinas / 100);
     document.getElementById('tileCount').innerText = "minas: 0" + bombas;
-
-    console.log(dificuldade.value);
+    auxBombas = parseInt(linhas * colunas * pMinas / 100);
     if (parseInt(dificuldade.value) == 0)
         start();
     else {
-        let tempo = bombas * 730 + 28000;
+        let tempo = bombas * 730 + 2700;
         startT(tempo);
     }
 
@@ -197,7 +227,7 @@ function init() {
     gerarTabela(linhas, colunas);
     gerarBombas();
     gerarNumeros();
-    //    mostrarMatriz();
+}
 }
 function limparCelulas(l, c) {
     for (var i = l - 1; i <= l + 1; i++) {
@@ -225,13 +255,12 @@ function limparCelulas(l, c) {
 
 function mostrarBombas() {
 
-	mostra = true;	
+    mostra = true;  
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
                 cell.innerHTML = "&#128163;";
-                //  cell.className = "blank";
             }
         }
     }
@@ -245,7 +274,6 @@ function unshowBombs() {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
                 cell.innerHTML = ' ';
-                //  cell.className = "blank";
             }
         }
     }
@@ -266,7 +294,7 @@ function verificar(event) {
                 tabela.oncontextmenu = undefined;
                 pause();
                 alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
-                init();
+                document.getElementById('bombCount').innerText = "Pontos: 010";
                 break;
             case 0:
                 limparCelulas(linha, coluna);
@@ -285,8 +313,13 @@ function fimDeJogo() {
         mostrarBombas();
         tabela.onclick = undefined;
         tabela.oncontextmenu = undefined;
+        document.getElementById('bombCount').innerText = "Pontos: 100";
         pause();
         alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
-        init();
     }
+}
+function registerEvents() {
+    init();
+    var diff = document.getElementById("dificuldade");
+    diff.onchange = init;
 }
