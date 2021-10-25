@@ -151,7 +151,7 @@ function bandeira(event) {
         cell.innerHTML = "&#128681;";
         if (bombas != 0) {
             bombas -= 1;
-            document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+            document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
         }
         else {
             alert("Maximo de bandeiras atingido!");
@@ -163,7 +163,7 @@ function bandeira(event) {
         cell.innerHTML = "";
         if (bombas <= auxBombas) {
             bombas += 1;
-            document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+            document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
         }
     }
     return false;
@@ -206,7 +206,7 @@ function init() {
         if (pMinas < 10)
             pMinas = 10;
         bombas = parseInt(linhas * colunas * pMinas / 100);
-        document.getElementById('tileCount').innerText = "minas: 0" + bombas;
+        document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
         if (parseInt(dificuldade.value) == 0)
             start();
