@@ -177,6 +177,7 @@ function init() {
     
     document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
     document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
+    document.getElementById("tabela").style="cursor: pointer";
 
     if (linhas == null || linhas <= 0 || colunas == null || colunas <= 0 || pMinas == null || pMinas <= 0) {
         if (linhas <= 0 || linhas == null) {
@@ -348,4 +349,6 @@ function adjustGameWindow()
     colunas = document.getElementById("yaxisInput").value * 1;
     document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
     document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
+    document.getElementById("tabela").style.width=(colunas*29+8)+"px";
+    document.getElementById("tabela").style.height=(linhas*29+8)+"px";
 }
