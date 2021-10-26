@@ -1,7 +1,7 @@
 var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade, auxBombas, mostra;
 var correctFlags=0;
-var jogoEmAndamento;
-var trapacaTimer;
+var jogoEmAndamento = false;
+var trapacaTimeout;
 
 
 "use strict";
@@ -190,6 +190,7 @@ function bandeira(event) {
 }
 function iniciar_Jogo() {
     let pMinas = 0;
+    jogoEmAndamento=true;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
     pMinas = document.getElementById("numBomba").value * 1;
@@ -282,9 +283,8 @@ function trapacear()
 {
     if (jogoEmAndamento){
     mostrarBombas();
-    trapacaTimer = setTimeout(unshowBombs,5000);
+    trapacaTimeout= setTimeout(unshowBombs,5000);
     }
-    
 }
 
 function unshowBombs() {
@@ -318,10 +318,10 @@ function verificar(event) {
                 tabela.onclick = undefined;
                 tabela.oncontextmenu = undefined;
                 pause();
-                window.clearTimeout(trapacaTimer);
+                clearTimeout(trapacaTimeout);
                 jogoEmAndamento=false;
                 alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
-                //document.getElementById('bombCount').innerText = "Pontos: 010";
+                document.getElementById('bombCount').innerText = "Pontos: 010";
                 break;
             case 0:
                 cell.innerHTML = matriz[linha][coluna];
@@ -338,17 +338,13 @@ function verificar(event) {
     }
 }
 function fimDeJogo() {
+    jogoEmAndamento=false;
     pause();
-	jogoEmAndamento=false;
+
     alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
 }
 function registerEvents() {
-<<<<<<< HEAD
-    init();
-    jogoEmAndamento=true;
-=======
     iniciar_Jogo();
->>>>>>> 5115430e338251d531b398818c79c4439e972bb6
     var diff = document.getElementById("dificuldade");
     diff.onchange = iniciar_Jogo;
 }
