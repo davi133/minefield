@@ -271,13 +271,26 @@ function limparCelulas(l, c) {
 }
 
 function mostrarBombas() {
-
     mostra = true;
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
-                cell.innerHTML = "&#128163;";
+                //cell.innerHTML = "&#128163;"
+                cell.innerHTML = "&#128165;"
+            }
+        }
+    }
+}
+
+function mostrarBombasTrapaca()
+{
+    mostra = true;
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] === -1) {
+                var cell = tabela.rows[i].cells[j];
+                cell.innerHTML = "&#128163;"
             }
         }
     }
@@ -286,7 +299,7 @@ function mostrarBombas() {
 function trapacear()
 {
     if (jogoEmAndamento){
-    mostrarBombas();
+    mostrarBombasTrapaca();
     trapacaTimeout= setTimeout(unshowBombs,5000);
     }
 }
@@ -314,19 +327,17 @@ function verificar(event) {
 
     if (!jogoEmAndamento) return;
 
-    
-
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
         var coluna = cell.cellIndex;
 
         if (firstPlay)
-        {
+        { 
+            firstPlay=false;
             gerarBombas(linha,coluna);
             gerarNumeros();
-            firstPlay=false;
-            
+           
             if (parseInt(dificuldade.value) == 0){
                 start();
             }
