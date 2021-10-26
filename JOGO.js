@@ -239,14 +239,7 @@ function iniciar_Jogo() {
         bombas = parseInt(linhas * colunas * pMinas / 100);
         document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
-        if (parseInt(dificuldade.value) == 0){
-            //start();
-        }
-        else {
-            let tempo = bombas * 730 + 2700;
-            startT(tempo);
-            pause();
-        }
+        
 
         gerarTabela(linhas, colunas);
         
@@ -332,8 +325,16 @@ function verificar(event) {
         {
             gerarBombas(linha,coluna);
             gerarNumeros();
-            start();
             firstPlay=false;
+            
+            if (parseInt(dificuldade.value) == 0){
+                start();
+            }
+            else {
+                let tempo = bombas * 730 + 2700;
+                startT(tempo);
+                //pause();
+            }
         }
 
 
