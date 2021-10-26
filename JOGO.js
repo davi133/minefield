@@ -14,10 +14,6 @@ function start() {
             segundos++;
         }
 
-        if (segundos == 5 && mostra) {
-
-            unshowBombs();
-        }
         if (segundos == 60) {
             segundos = 0;
             minutos++;
@@ -57,10 +53,7 @@ function startT(input) {
         document.getElementById('seconds').innerText = returnData(segundos);
         document.getElementById('milliseconds').innerText = returnData(milisegundos);
 
-        if (returnData(milisegundos) == 509 && mostra) {
-
-            unshowBombs();
-        }
+       
 
     }, 10);
 }
@@ -114,17 +107,22 @@ function mostrarMatriz() {
 }
 
 function gerarBombas(l,c) {
-    for (var i = 0; i < bombas;) {
-
-        do{
-             var linha = Math.floor((Math.random() * linhas));
+    console.clear();
+    for (var i = 0; i < auxBombas;) {
+    
+        var linha = Math.floor((Math.random() * linhas));
         var coluna = Math.floor((Math.random() * colunas));
-        }
-        while (linha ===l && coluna===c);
 
-       
-        if (matriz[linha][coluna] === 0) {
+        if (matriz[linha][coluna] === 0 && !(linha ===l && coluna===c)) {
+
+            if (tabela.rows[linha].cells[coluna].className=="flag")
+            {
+                correctFlags+=1;
+                console.log("correctFlags: "+correctFlags);
+            }
+
             matriz[linha][coluna] = -1;
+            console.log("bomba["+i+"] em linha: "+linha + " coluna: "+coluna);
             i++;
         }
     }
@@ -151,6 +149,19 @@ function gerarNumeros() {
         }
     }
 }
+
+function updateBombCounter()
+{
+    if (bombas >=0)
+    {
+        document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
+    }
+    else
+    {
+        document.getElementById('tileCount').innerHTML = "minas: -" +String(Math.abs(bombas)).padStart(2, '0');
+    }
+}
+
 function bandeira(event) {
 
     if (!jogoEmAndamento) return;
@@ -180,15 +191,8 @@ function bandeira(event) {
         }
     }
 
-    if (bombas >=0)
-    {
-        document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
-    }
-    else
-    {
-        document.getElementById('tileCount').innerHTML = "minas: -" +String(Math.abs(bombas)).padStart(2, '0');
-    }
-    
+    updateBombCounter();
+    console.log("correctFlags: "+correctFlags);
     if (auxBombas === correctFlags)
     {
         fimDeJogo();
@@ -250,16 +254,31 @@ function limparCelulas(l, c) {
         for (var j = c - 1; j <= c + 1; j++) {
             if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
                 var cell = tabela.rows[i].cells[j];
-                if (cell.className !== "blank") {
+                if (cell.className !== "blank") 
+                {
                     switch (matriz[i][j]) {
                         case -1:
                             break;
                         case 0:
+                            if (cell.className === "flag") 
+                            {
+                                if (bombas <= auxBombas) {
+                                    bombas += 1;
+                                }
+                                updateBombCounter();
+                            }
                             cell.innerHTML = "0";
                             cell.className = "blank";
                             limparCelulas(i, j);
                             break;
                         default:
+                            if (cell.className === "flag") 
+                            {
+                                if (bombas <= auxBombas) {
+                                    bombas += 1;
+                                }
+                                updateBombCounter();
+                            }
                             cell.innerHTML = matriz[i][j];
                             cell.className = "n" + matriz[i][j];
                             cell.classList.add("revelado");
@@ -298,7 +317,7 @@ function mostrarBombasTrapaca()
 
 function trapacear()
 {
-    if (jogoEmAndamento){
+    if (jogoEmAndamento && !firstPlay){
     mostrarBombasTrapaca();
     trapacaTimeout= setTimeout(unshowBombs,5000);
     }
@@ -359,7 +378,7 @@ function verificar(event) {
                 pause();
                 clearTimeout(trapacaTimeout);
                 jogoEmAndamento=false;
-                alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
+                //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
                 document.getElementById('bombCount').innerText = "Pontos: 010";
                 break;
             case 0:
@@ -379,7 +398,7 @@ function verificar(event) {
 function fimDeJogo() {
     jogoEmAndamento=false;
     pause();
-
+	
     alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
 }
 function registerEvents() {
