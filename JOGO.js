@@ -193,6 +193,7 @@ function bandeira(event) {
 function iniciar_Jogo() {
     let pMinas = 0;
     jogoEmAndamento=true;
+    firstPlay=true;
     correctFlags=0;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
@@ -240,8 +241,7 @@ function iniciar_Jogo() {
         }
 
         gerarTabela(linhas, colunas);
-        gerarBombas();
-        gerarNumeros();
+        
     }
 }
 function limparCelulas(l, c) {
@@ -307,9 +307,18 @@ function unshowBombs() {
 
 }
 
+var firstPlay=false;
+
 function verificar(event) {
 
     if (!jogoEmAndamento) return;
+
+    if (firstPlay)
+    {
+        gerarBombas();
+        gerarNumeros();
+        firstPlay=false;
+    }
 
     var cell = event.target;
     if (cell.className !== "flag") {
