@@ -186,7 +186,7 @@ function bandeira(event) {
 
     return false;
 }
-function init() {
+function iniciar_Jogo() {
     let pMinas = 0;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
@@ -231,18 +231,6 @@ function init() {
         else {
             let tempo = bombas * 730 + 2700;
             startT(tempo);
-        }
-
-
-
-        switch (parseInt(dificuldade.value)) {
-
-            case 0:
-
-                break;
-            case 1:
-
-                break;
         }
 
         gerarTabela(linhas, colunas);
@@ -340,26 +328,16 @@ function verificar(event) {
                 cell.classList.add("revelado");
         }
 
-        //fimDeJogo();
     }
 }
 function fimDeJogo() {
-    /*var cells = document.querySelectorAll(".blocked, .flag");
-    if (cells.length === bombas) {
-        mostrarBombas();
-        tabela.onclick = undefined;
-        tabela.oncontextmenu = undefined;
-        //document.getElementById('bombCount').innerText = "Pontos: 100";
-        pause();
-        alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
-    }*/
     pause();
     alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
 }
 function registerEvents() {
-    init();
+    iniciar_Jogo();
     var diff = document.getElementById("dificuldade");
-    diff.onchange = init;
+    diff.onchange = iniciar_Jogo;
 }
 
 
