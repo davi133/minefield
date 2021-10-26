@@ -146,6 +146,8 @@ function gerarNumeros() {
     }
 }
 function bandeira(event) {
+
+    if (!jogoEmAndamento) return;
     var cell = event.target;
     var linha = cell.parentNode.rowIndex;
     var coluna = cell.cellIndex;
@@ -191,6 +193,7 @@ function bandeira(event) {
 function iniciar_Jogo() {
     let pMinas = 0;
     jogoEmAndamento=true;
+    correctFlags=0;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
     pMinas = document.getElementById("numBomba").value * 1;
@@ -305,6 +308,8 @@ function unshowBombs() {
 }
 
 function verificar(event) {
+
+    if (!jogoEmAndamento) return;
 
     var cell = event.target;
     if (cell.className !== "flag") {
