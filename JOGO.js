@@ -113,10 +113,16 @@ function mostrarMatriz() {
     }
 }
 
-function gerarBombas() {
+function gerarBombas(l,c) {
     for (var i = 0; i < bombas;) {
-        var linha = Math.floor((Math.random() * linhas));
+
+        do{
+             var linha = Math.floor((Math.random() * linhas));
         var coluna = Math.floor((Math.random() * colunas));
+        }
+        while (linha ===l && coluna===c);
+
+       
         if (matriz[linha][coluna] === 0) {
             matriz[linha][coluna] = -1;
             i++;
@@ -233,11 +239,13 @@ function iniciar_Jogo() {
         bombas = parseInt(linhas * colunas * pMinas / 100);
         document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
-        if (parseInt(dificuldade.value) == 0)
-            start();
+        if (parseInt(dificuldade.value) == 0){
+            //start();
+        }
         else {
             let tempo = bombas * 730 + 2700;
             startT(tempo);
+            pause();
         }
 
         gerarTabela(linhas, colunas);
@@ -313,17 +321,22 @@ function verificar(event) {
 
     if (!jogoEmAndamento) return;
 
-    if (firstPlay)
-    {
-        gerarBombas();
-        gerarNumeros();
-        firstPlay=false;
-    }
+    
 
     var cell = event.target;
     if (cell.className !== "flag") {
         var linha = cell.parentNode.rowIndex;
         var coluna = cell.cellIndex;
+
+        if (firstPlay)
+        {
+            gerarBombas(linha,coluna);
+            gerarNumeros();
+            start();
+            firstPlay=false;
+        }
+
+
         switch (matriz[linha][coluna]) 
         {
             case -1:
