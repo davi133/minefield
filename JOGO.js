@@ -211,7 +211,7 @@ function init() {
         if (parseInt(dificuldade.value) == 0)
             start();
         else {
-            let tempo = bombas * 730 + 2700;
+            let tempo = bombas * 730 + 32700;
             startT(tempo);
         }
 
