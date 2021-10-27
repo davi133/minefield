@@ -1,5 +1,5 @@
 var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade, auxBombas, mostra;
-var correctFlags=0;
+var correctFlags = 0;
 var jogoEmAndamento = false;
 var trapacaTimeout;
 
@@ -53,7 +53,7 @@ function startT(input) {
         document.getElementById('seconds').innerText = returnData(segundos);
         document.getElementById('milliseconds').innerText = returnData(milisegundos);
 
-       
+
 
     }, 10);
 }
@@ -84,6 +84,8 @@ function gerarMatriz(l, c) {
 }
 function gerarTabela(l, c) {
     gerarMatriz(l, c);
+
+
     var str = "";
     for (var i = 0; i < l; i++) {
         str += "<tr>";
@@ -106,23 +108,22 @@ function mostrarMatriz() {
     }
 }
 
-function gerarBombas(l,c) {
+function gerarBombas(l, c) {
     console.clear();
     for (var i = 0; i < auxBombas;) {
-    
+
         var linha = Math.floor((Math.random() * linhas));
         var coluna = Math.floor((Math.random() * colunas));
 
-        if (matriz[linha][coluna] === 0 && !(linha ===l && coluna===c)) {
+        if (matriz[linha][coluna] === 0 && !(linha === l && coluna === c)) {
 
-            if (tabela.rows[linha].cells[coluna].className=="flag")
-            {
-                correctFlags+=1;
-                console.log("correctFlags: "+correctFlags);
+            if (tabela.rows[linha].cells[coluna].className == "flag") {
+                correctFlags += 1;
+                console.log("correctFlags: " + correctFlags);
             }
 
             matriz[linha][coluna] = -1;
-            console.log("bomba["+i+"] em linha: "+linha + " coluna: "+coluna);
+            console.log("bomba[" + i + "] em linha: " + linha + " coluna: " + coluna);
             i++;
         }
     }
@@ -150,15 +151,12 @@ function gerarNumeros() {
     }
 }
 
-function updateBombCounter()
-{
-    if (bombas >=0)
-    {
-        document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
+function updateBombCounter() {
+    if (bombas >= 0) {
+        document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
     }
-    else
-    {
-        document.getElementById('tileCount').innerHTML = "minas: -" +String(Math.abs(bombas)).padStart(2, '0');
+    else {
+        document.getElementById('tileCount').innerHTML = "minas: -" + String(Math.abs(bombas)).padStart(2, '0');
     }
 }
 
@@ -168,33 +166,28 @@ function bandeira(event) {
     var cell = event.target;
     var linha = cell.parentNode.rowIndex;
     var coluna = cell.cellIndex;
-    if (cell.className === "blocked") 
-    {
+    if (cell.className === "blocked") {
         cell.className = "flag";
         cell.innerHTML = "&#128681;";
         bombas -= 1;
-        if (matriz[linha][coluna]==-1)
-        {
-            correctFlags +=1;
+        if (matriz[linha][coluna] == -1) {
+            correctFlags += 1;
         }
-    } 
-    else if (cell.className === "flag") 
-    {
+    }
+    else if (cell.className === "flag") {
         cell.className = "blocked";
         cell.innerHTML = "";
         if (bombas <= auxBombas) {
             bombas += 1;
         }
-        if (matriz[linha][coluna]==-1)
-        {
-            correctFlags -=1;
+        if (matriz[linha][coluna] == -1) {
+            correctFlags -= 1;
         }
     }
 
     updateBombCounter();
-    console.log("correctFlags: "+correctFlags);
-    if (auxBombas === correctFlags)
-    {
+    console.log("correctFlags: " + correctFlags);
+    if (auxBombas === correctFlags) {
         fimDeJogo();
     }
 
@@ -202,17 +195,17 @@ function bandeira(event) {
 }
 function iniciar_Jogo() {
     let pMinas = 0;
-    jogoEmAndamento=true;
-    firstPlay=true;
-    correctFlags=0;
+    jogoEmAndamento = true;
+    firstPlay = true;
+    correctFlags = 0;
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
     pMinas = document.getElementById("numBomba").value * 1;
 
-    
-    document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
-    document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
-    document.getElementById("tabela").style="cursor: pointer";
+
+    document.getElementById("gameWindow").style.width = (colunas * 29 + 20 + 50) + "px";
+    document.getElementById("gameWindow").style.height = (linhas * 29 + 118) + "px";
+    document.getElementById("tabela").style = "cursor: pointer";
 
     if (linhas == null || linhas <= 0 || colunas == null || colunas <= 0 || pMinas == null || pMinas <= 0) {
         if (linhas <= 0 || linhas == null) {
@@ -241,22 +234,12 @@ function iniciar_Jogo() {
         if (pMinas < 10)
             pMinas = 10;
         bombas = parseInt(linhas * colunas * pMinas / 100);
-        document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
+        document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
 
-        if (parseInt(dificuldade.value) == 0)
-            start();
-        else {
-            let tempo = bombas * 730 + 32700;
-            startT(tempo);
-        }
-
-
-
-
-
-        gerarTabela(linhas, colunas);
         
+        gerarTabela(linhas, colunas);
+
     }
 }
 function limparCelulas(l, c) {
@@ -264,14 +247,12 @@ function limparCelulas(l, c) {
         for (var j = c - 1; j <= c + 1; j++) {
             if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
                 var cell = tabela.rows[i].cells[j];
-                if (cell.className !== "blank") 
-                {
+                if (cell.className !== "blank") {
                     switch (matriz[i][j]) {
                         case -1:
                             break;
                         case 0:
-                            if (cell.className === "flag") 
-                            {
+                            if (cell.className === "flag") {
                                 if (bombas <= auxBombas) {
                                     bombas += 1;
                                 }
@@ -282,8 +263,7 @@ function limparCelulas(l, c) {
                             limparCelulas(i, j);
                             break;
                         default:
-                            if (cell.className === "flag") 
-                            {
+                            if (cell.className === "flag") {
                                 if (bombas <= auxBombas) {
                                     bombas += 1;
                                 }
@@ -312,8 +292,7 @@ function mostrarBombas() {
     }
 }
 
-function mostrarBombasTrapaca()
-{
+function mostrarBombasTrapaca() {
     mostra = true;
     for (var i = 0; i < linhas; i++) {
         for (var j = 0; j < colunas; j++) {
@@ -325,11 +304,10 @@ function mostrarBombasTrapaca()
     }
 }
 
-function trapacear()
-{
-    if (jogoEmAndamento && !firstPlay){
-    mostrarBombasTrapaca();
-    trapacaTimeout= setTimeout(unshowBombs,5000);
+function trapacear() {
+    if (jogoEmAndamento && !firstPlay) {
+        mostrarBombasTrapaca();
+        trapacaTimeout = setTimeout(unshowBombs, 5000);
     }
 }
 
@@ -340,8 +318,7 @@ function unshowBombs() {
             if (matriz[i][j] === -1) {
                 var cell = tabela.rows[i].cells[j];
                 cell.innerHTML = ' ';
-                if (cell.className=="flag")
-                {
+                if (cell.className == "flag") {
                     cell.innerHTML = "&#128681;";
                 }
             }
@@ -350,7 +327,7 @@ function unshowBombs() {
 
 }
 
-var firstPlay=false;
+var firstPlay = false;
 
 function verificar(event) {
 
@@ -361,13 +338,12 @@ function verificar(event) {
         var linha = cell.parentNode.rowIndex;
         var coluna = cell.cellIndex;
 
-        if (firstPlay)
-        { 
-            firstPlay=false;
-            gerarBombas(linha,coluna);
+        if (firstPlay) {
+            firstPlay = false;
+            gerarBombas(linha, coluna);
             gerarNumeros();
-           
-            if (parseInt(dificuldade.value) == 0){
+
+            if (parseInt(dificuldade.value) == 0) {
                 start();
             }
             else {
@@ -378,8 +354,7 @@ function verificar(event) {
         }
 
 
-        switch (matriz[linha][coluna]) 
-        {
+        switch (matriz[linha][coluna]) {
             case -1:
                 mostrarBombas();
                 cell.style.backgroundColor = "red";
@@ -387,7 +362,7 @@ function verificar(event) {
                 tabela.oncontextmenu = undefined;
                 pause();
                 clearTimeout(trapacaTimeout);
-                jogoEmAndamento=false;
+                jogoEmAndamento = false;
                 //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
                 document.getElementById('bombCount').innerText = "Pontos: 010";
                 break;
@@ -406,9 +381,9 @@ function verificar(event) {
     }
 }
 function fimDeJogo() {
-    jogoEmAndamento=false;
+    jogoEmAndamento = false;
     pause();
-	
+
     alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
 }
 function registerEvents() {
@@ -428,12 +403,11 @@ function clampInput(inp, min, max) {
     }
 }
 
-function adjustGameWindow()
-{
+function adjustGameWindow() {
     linhas = document.getElementById("xaxisInput").value * 1;
     colunas = document.getElementById("yaxisInput").value * 1;
-    document.getElementById("gameWindow").style.width=(colunas*29+20+50)+"px";
-    document.getElementById("gameWindow").style.height=(linhas*29+118)+"px";
-    document.getElementById("tabela").style.width=(colunas*29+8)+"px";
-    document.getElementById("tabela").style.height=(linhas*29+8)+"px";
+    document.getElementById("gameWindow").style.width = (colunas * 29 + 20 + 50) + "px";
+    document.getElementById("gameWindow").style.height = (linhas * 29 + 118) + "px";
+    document.getElementById("tabela").style.width = (colunas * 29 + 8) + "px";
+    document.getElementById("tabela").style.height = (linhas * 29 + 8) + "px";
 }
