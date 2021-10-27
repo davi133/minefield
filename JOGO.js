@@ -230,6 +230,7 @@ function iniciar_Jogo() {
 
     }
     else {
+        console.log("comecou");
         reset();
         document.getElementById('bombCount').innerText = "Pontos: 000";
         tabela = document.getElementById("tabela");
@@ -244,12 +245,15 @@ function iniciar_Jogo() {
         document.getElementById('tileCount').innerHTML = "minas: " +String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
 
-        if (parseInt(dificuldade.value) == 0)
-            start();
-        else {
+        //Contador deve começar na primeira jogada
+        /*if (parseInt(dificuldade.value) == 1)
+        {
             let tempo = bombas * 730 + 32700;
             startT(tempo);
-        }
+            console.log("pause");
+            pause();
+        }*/
+            
 
 
 
@@ -371,7 +375,7 @@ function verificar(event) {
                 start();
             }
             else {
-                let tempo = bombas * 730 + 2700;
+                let tempo = bombas * 730 + 32700;
                 startT(tempo);
                 //pause();
             }
