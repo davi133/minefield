@@ -77,18 +77,21 @@ iframe
 .side
 {
 	float:left;
-	height:max(105vh, 550px);
-	width:49%;
-	margin:5vh auto;
+	/*height:max(105vh, 550px);*/
+	width:max(49%, 400px);
+	margin:3vh auto;
 }
 
 
 #configWindow
 {
-	width:max(40%,185px);
+	/*width:max(40%,185px);*/
+	width: 400px;
 	margin:0 auto;
 	padding:4px;
-	margin-top:10vh;
+	margin-top:5vh;
+	margin-top: 5vh;
+	margin-bottom: 50px;
 }
 
 .dim
@@ -137,6 +140,7 @@ iframe
 	margin:5px;
 	text-align:right;
 	width: 102px;
+	height: 23px;
 	
 	float:right;
 	color:lime;
@@ -168,7 +172,7 @@ iframe
 	background-color:black;
 }*/
 
-input[type=number] {
+/*input[type=number] {
 	width: 100%;
   padding: 12px 20px;
   margin: 8px 0;
@@ -176,7 +180,7 @@ input[type=number] {
   }
   input[type=number]:focus {
 	border: 3px solid #555;
-  }
+  }*/
 
 
 

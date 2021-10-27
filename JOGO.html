@@ -12,7 +12,7 @@
 
 </head>
 
-<body onload = "adjustGameWindow()">
+<body onload = "registerEvents()">
 
 	<nav id="menu">
 		<ul>
@@ -59,6 +59,74 @@
 
 				<br /><br />
 			</div>
+
+			<div id="historico" class="window">
+
+				<div class="title-bar">
+					<h2>Histórico de partidas</h2>
+				</div>
+				<table>
+					<tr>
+						<th>RESULTADO</th>
+						<th>TAMANHO</th>
+						<th>TEMPO</th>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+					<tr>
+						<td>Vitoria</td>
+						<td>25x25</td>
+						<td>1:05</td>
+					</tr>
+				</table>
+		
+			</div>
+			
+
+
 		</div>
 
 		<div id="gameSide" class="side">
@@ -79,82 +147,19 @@
 
 					</form>
 					<button type="button" id="pauseButton" onclick="pause()" style="display: none;">pausar</button>
-					<button type="button" id="resetButton" onclick="reset()">Reset</button>
+					<button type="button" id="resetButton" onclick="registerEvents()">Reset</button>
 
 				</div>
 				<div style ="clear: both;" id="OJogo">
 					<table id="tabela"></table>
 				</div>
-				<button id ="trapacaBotao" onclick="mostrarBombas()">Trapacear</button>
+				<button onclick="trapacear()" id ="trapacaBotao" >Trapacear</button>
 			</div>
 		</div>
 
 	</div>
 
-	<div id="historico" class="window">
-
-		<div class="title-bar">
-			<h2>Histórico de partidas</h2>
-		</div>
-		<table>
-			<tr>
-				<th>RESULTADO</th>
-				<th>TAMANHO</th>
-				<th>TEMPO</th>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-			<tr>
-				<td>Vitoria</td>
-				<td>25x25</td>
-				<td>1:05</td>
-			</tr>
-		</table>
-
-	</div>
+	
 
 </body>
 
