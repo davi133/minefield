@@ -37,7 +37,7 @@
 				<br /><br />
 				<label id="xaxis" >Linhas: </label>
 				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50"  value = "10" onchange="clampInput(this,10,50)" required/>
-				<br />
+				<br /><br />
 				<label id="yaxis" >Colunas: </label>
 				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" value = "10" onchange="clampInput(this,10,50)" required/> 
 				<br /><br />
