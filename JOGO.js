@@ -49,9 +49,9 @@ function startT(input) {
         milisegundos = milisegundos - (minutos * 60000);
         milisegundos -= segundos * 1000;
 
-        document.getElementById('minutes').innerText = returnData(minutos);
-        document.getElementById('seconds').innerText = returnData(segundos);
-        document.getElementById('milliseconds').innerText = returnData(milisegundos);
+        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2,'0');
+        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2,'0');
+        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4,'0');
 
        
 
