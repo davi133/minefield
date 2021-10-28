@@ -201,6 +201,8 @@ function gerarNumeros() {
             if (matriz[i][j] !== -1) {
                 gerarNumero(i, j);
             }
+            if (matriz[i][j] === 8)
+            alert("Jogue na Mega-Sena, tem um 8 no seu tabuleiro");
         }
     }
 }
@@ -266,6 +268,8 @@ function limparCelulas(l, c) {
                             cell.className = "blank";
                             limparCelulas(i, j);
                             break;
+                        case 8:
+                            alert("Parabéns, você achou o 8!");
                         default:
                             if (cell.className === "flag") {
                                 if (bombas <= auxBombas) {
@@ -386,7 +390,7 @@ function verificar(event) {
     }
 }
 function fimDeJogo() {
-
+    var celulas
     celulas = document.querySelectorAll(".blank, .revelado");
     
     if (celulas.length === linhas*colunas - auxBombas)
@@ -416,5 +420,5 @@ function clampInput(inp, min, max) {
     }
 }
 
-var celulas
+
 
