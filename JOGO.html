@@ -35,15 +35,15 @@
 				<br />
 				Dimensões
 				<br /><br />
-				<label id="xaxis" style="font-family: monospace;font-size:120%">Linhas: </label>
+				<label id="xaxis" >Linhas: </label>
 				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50"  value = "10" onchange="clampInput(this,10,50)" required/>
-				<br />
-				<label id="yaxis" style="font-family: monospace;font-size:120%">Colunas: </label>
+				<br /><br />
+				<label id="yaxis" >Colunas: </label>
 				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" value = "10" onchange="clampInput(this,10,50)" required/> 
 				<br /><br />
 
 				<label id="bombNum">Minas (%): </label>
-				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" value = "10" onchange="clampInput(this,1,30)" required/>
+				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" value = "10" onchange="clampInput(this,10,30)" required/>
 
 				<br /><br />
 				<label for="dificuldade">Dificuldade: </label>
@@ -147,7 +147,7 @@
 
 					</form>
 					<button type="button" id="pauseButton" onclick="pause()" style="display: none;">pausar</button>
-					<button type="button" id="resetButton" onclick="registerEvents()"  style="display: none;">Reset</button>
+					<button type="button" id="resetButton" onclick="registerEvents()" >Reset</button>
 
 				</div>
 				<div style ="clear: both;" id="OJogo">
