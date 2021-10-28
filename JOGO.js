@@ -1,167 +1,410 @@
-<!DOCTYPE html>
-<html lang="pt">
-
-<head>
-	<meta charset="utf-8" />
-	<title>💣 Play</title>
-	<script src="JOGO.js"></script>
-	<link rel="shortcut icon" href="icon.png" type="image/x-icon">
-	<link rel="stylesheet" href="JOGO.css" type="text/css">
+var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade, auxBombas, mostra;
+var correctFlags = 0;
+var jogoEmAndamento = false;
+var trapacaTimeout;
 
 
+"use strict";
 
-</head>
+/*
+Pegamos como base algumas das seguintes funções: https://codepen.io/larii_d/pen/eEbJyZ
+*/
 
-<body onload = "registerEvents()">
-
-	<nav id="menu">
-		<ul>
-			<li><a href="profile.html">Profile</a></li>
-			<li><a href="leaderboard.html">Leaderboard</a></li>
-			<li><a href="login.html">Logout</a></li>
-		</ul>
-	</nav>
-
-	<div id="WrapperConfigGame">
-
-		<div id="configSide" class="side">
-
-			<div id="configWindow" class="window">
-				<div class="title-bar">
-					<h2 id="configHead">Configurações do Jogo</h2>
-				</div>
+function iniciar_Jogo() {
+    let pMinas = 0;
+    jogoEmAndamento = true;
+    firstPlay = true;
+    correctFlags = 0;
+    linhas = document.getElementById("xaxisInput").value * 1;
+    colunas = document.getElementById("yaxisInput").value * 1;
+    pMinas = document.getElementById("numBomba").value * 1;
 
 
-				<br />
-				Dimensões
-				<br /><br />
-				<label id="xaxis" >Linhas: </label>
-				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50"  value = "10" onchange="clampInput(this,10,50)" required/>
-				<br /><br />
-				<label id="yaxis" >Colunas: </label>
-				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" value = "10" onchange="clampInput(this,10,50)" required/> 
-				<br /><br />
+    document.getElementById("gameWindow").style.width = (colunas * 29 + 20 + 50) + "px";
+    document.getElementById("gameWindow").style.height = (linhas * 29 + 118) + "px";
+    document.getElementById("tabela").style = "cursor: pointer";
 
-				<label id="bombNum">Minas (%): </label>
-				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" value = "10" onchange="clampInput(this,1,30)" required/>
+    if (linhas == null || linhas <= 0 || colunas == null || colunas <= 0 || pMinas == null || pMinas <= 0) {
+        if (linhas <= 0 || linhas == null) {
+            alert("Digite o número de Linhas!");
+        }
 
-				<br /><br />
-				<label for="dificuldade">Dificuldade: </label>
-				<select name="dificuldade" id="dificuldade">
-					<option value="0">Normal</option>
-					<option value="1">Rivotril</option>
-				</select>
-				<br />
-				<br />
-
-				<button onclick="registerEvents();" id="botaolink" >Começar</button>
+        if (colunas <= 0 || colunas == null) {
+            alert("Digite o número de Colunas!");
+        }
 
 
-				<br /><br />
-			</div>
+        if (pMinas <= 0 || pMinas == null) {
+            alert("Digite o número de Minas!");
+        }
 
-			<div id="historico" class="window">
+    }
+    else {
+        console.log("comecou");
+        reset();
+        document.getElementById('bombCount').innerText = "Pontos: 000";
+        tabela = document.getElementById("tabela");
+        tabela.onclick = verificar;
+        tabela.oncontextmenu = bandeira;
+        dificuldade = document.getElementById("dificuldade");
+        if (pMinas > 30)
+            pMinas = 30;
+        if (pMinas < 10)
+            pMinas = 10;
+        bombas = parseInt(linhas * colunas * pMinas / 100);
+        document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
+        auxBombas = parseInt(linhas * colunas * pMinas / 100);
+        
+        gerarTabela(linhas, colunas);
 
-				<div class="title-bar">
-					<h2>Histórico de partidas</h2>
-				</div>
-				<table>
-					<tr>
-						<th>RESULTADO</th>
-						<th>TAMANHO</th>
-						<th>TEMPO</th>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-					<tr>
-						<td>Vitoria</td>
-						<td>25x25</td>
-						<td>1:05</td>
-					</tr>
-				</table>
-		
-			</div>
-			
+    }
+}
 
+function start() {
+    pause();
+    cron = setInterval(function timer() {
+        if ((milisegundos += 10) == 1000) {
+            milisegundos = 0;
+            segundos++;
+        }
 
-		</div>
+        if (segundos == 60) {
+            segundos = 0;
+            minutos++;
+        }
+        document.getElementById('minutes').innerText = returnData(minutos);
+        document.getElementById('seconds').innerText = returnData(segundos);
+        document.getElementById('milliseconds').innerText = returnData(milisegundos);
+    }, 10);
+}
 
-		<div id="gameSide" class="side">
-			<div id="gameWindow" class="window">
-				<div class="title-bar">
-					<h2 id="ModoDeJogo">Campo Minado</h2>
-				</div>
-				<div style="width: auto;">
-					<form name="form_main">
-						<label id="timer">Time: <span id="minutes">00</span>:
-							<span id="seconds">00</span>:
-							<span id="milliseconds">0000</span>
-						</label>
-						<label id="tileCount" class ="counter">Minas: 000</label>
-						<label id="bombCount" class ="counter" style="width: 120px;display: none;">Pontos: 000</label>
+function startT(input) {
+    pause();
+    var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
+    cron = setInterval(function () {
+
+        milisegundos = start - Date.now();
+        if (milisegundos < 2) {
+
+            mostrarBombas();
+            tabela.onclick = undefined;
+            tabela.oncontextmenu = undefined;
+            alert("Você perdeu!\n O cronômetro zerou!");
+            document.getElementById('bombCount').innerText = "Pontos: 010";
+            milisegundos = 0;
+            pause();
+
+        }
+
+        segundos = parseInt(milisegundos / 1000);
+        minutos = parseInt(segundos / 60);
+        segundos = segundos - minutos * 60;
+
+        milisegundos = milisegundos - (minutos * 60000);
+        milisegundos -= segundos * 1000;
+
+        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2,'0');
+        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2,'0');
+        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4,'0');
 
 
 
-					</form>
-					<button type="button" id="pauseButton" onclick="pause()" style="display: none;">pausar</button>
-					<button type="button" id="resetButton" onclick="registerEvents()" >Reset</button>
+    }, 10);
+}
 
-				</div>
-				<div style ="clear: both;" id="OJogo">
-					<table id="tabela"></table>
-				</div>
-				<button onclick="trapacear()" id ="trapacaBotao" >Trapacear</button>
-			</div>
-		</div>
+function returnData(input) {
+    return input > 10 ? input : `0${input}`;
+}
 
-	</div>
+function pause() {
+    clearInterval(cron);
+}
+function reset() {
+    pause();
+    minutos = 0;
+    segundos = 0;
+    milisegundos = 0;
+    document.getElementById('minutes').innerText = '00';
+    document.getElementById('seconds').innerText = '00';
+    document.getElementById('milliseconds').innerText = '0000';
+}
 
-	
 
-</body>
+function gerarMatriz(l, c) {
+    matriz = [];
+    for (var i = 0; i < l; i++) {
+        matriz[i] = new Array(c).fill(0);
+    }
+}
+function gerarTabela(l, c) {
+    gerarMatriz(l, c);
 
 
-</html>
+    var str = "";
+    for (var i = 0; i < l; i++) {
+        str += "<tr>";
+        for (var j = 0; j < c; j++) {
+            str += "<td class='blocked'></td>";
+        }
+        str += "</tr>";
+    }
+    tabela.innerHTML = str;
+}
+function mostrarMatriz() {
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] === -1) {
+                tabela.rows[i].cells[j].innerHTML = "&#128163;";
+            } else {
+                tabela.rows[i].cells[j].innerHTML = matriz[i][j];
+            }
+        }
+    }
+}
+
+function gerarBombas(l, c) {
+    console.clear();
+    for (var i = 0; i < auxBombas;) {
+
+        var linha = Math.floor((Math.random() * linhas));
+        var coluna = Math.floor((Math.random() * colunas));
+
+        if (matriz[linha][coluna] === 0 && !(linha === l && coluna === c)) {
+
+            if (tabela.rows[linha].cells[coluna].className == "flag") {
+                correctFlags += 1;
+                console.log("correctFlags: " + correctFlags);
+            }
+
+            matriz[linha][coluna] = -1;
+            console.log("bomba[" + i + "] em linha: " + linha + " coluna: " + coluna);
+            i++;
+        }
+    }
+}
+function gerarNumero(l, c) {
+    var count = 0;
+    for (var i = l - 1; i <= l + 1; i++) {
+        for (var j = c - 1; j <= c + 1; j++) {
+            if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
+                if (matriz[i][j] === -1) {
+                    count++;
+                }
+            }
+        }
+    }
+    matriz[l][c] = count;
+}
+function gerarNumeros() {
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] !== -1) {
+                gerarNumero(i, j);
+            }
+        }
+    }
+}
+
+function updateBombCounter() {
+    if (bombas >= 0) {
+        document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
+    }
+    else {
+        document.getElementById('tileCount').innerHTML = "minas: -" + String(Math.abs(bombas)).padStart(2, '0');
+    }
+}
+
+function bandeira(event) {
+
+    if (!jogoEmAndamento) return;
+    var cell = event.target;
+    var linha = cell.parentNode.rowIndex;
+    var coluna = cell.cellIndex;
+    if (cell.className === "blocked") {
+        cell.className = "flag";
+        cell.innerHTML = "&#128681;";
+        bombas -= 1;
+        if (matriz[linha][coluna] == -1) {
+            correctFlags += 1;
+        }
+    }
+    else if (cell.className === "flag") {
+        cell.className = "blocked";
+        cell.innerHTML = "";
+        if (bombas <= auxBombas) {
+            bombas += 1;
+        }
+        if (matriz[linha][coluna] == -1) {
+            correctFlags -= 1;
+        }
+    }
+
+    updateBombCounter();
+    console.log("correctFlags: " + correctFlags);
+    if (auxBombas === correctFlags) {
+        fimDeJogo();
+    }
+
+    return false;
+}
+
+function limparCelulas(l, c) {
+    for (var i = l - 1; i <= l + 1; i++) {
+        for (var j = c - 1; j <= c + 1; j++) {
+            if (i >= 0 && i < linhas && j >= 0 && j < colunas) {
+                var cell = tabela.rows[i].cells[j];
+                if (cell.className !== "blank") {
+                    switch (matriz[i][j]) {
+                        case -1:
+                            break;
+                        case 0:
+                            if (cell.className === "flag") {
+                                if (bombas <= auxBombas) {
+                                    bombas += 1;
+                                }
+                                updateBombCounter();
+                            }
+                            cell.innerHTML = "0";
+                            cell.className = "blank";
+                            limparCelulas(i, j);
+                            break;
+                        default:
+                            if (cell.className === "flag") {
+                                if (bombas <= auxBombas) {
+                                    bombas += 1;
+                                }
+                                updateBombCounter();
+                            }
+                            cell.innerHTML = matriz[i][j];
+                            cell.className = "n" + matriz[i][j];
+                            cell.classList.add("revelado");
+                    }
+                }
+            }
+        }
+    }
+}
+
+function mostrarBombas() {
+    mostra = true;
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] === -1) {
+                var cell = tabela.rows[i].cells[j];
+                //cell.innerHTML = "&#128163;"
+                cell.innerHTML = "&#128165;"
+            }
+        }
+    }
+}
+
+function mostrarBombasTrapaca() {
+    mostra = true;
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] === -1) {
+                var cell = tabela.rows[i].cells[j];
+                cell.innerHTML = "&#128163;"
+            }
+        }
+    }
+}
+
+function trapacear() {
+    if (jogoEmAndamento && !firstPlay) {
+        mostrarBombasTrapaca();
+        trapacaTimeout = setTimeout(unshowBombs, 5000);
+    }
+}
+
+function unshowBombs() {
+
+    for (var i = 0; i < linhas; i++) {
+        for (var j = 0; j < colunas; j++) {
+            if (matriz[i][j] === -1) {
+                var cell = tabela.rows[i].cells[j];
+                cell.innerHTML = ' ';
+                if (cell.className == "flag") {
+                    cell.innerHTML = "&#128681;";
+                }
+            }
+        }
+    }
+
+}
+
+var firstPlay = false;
+
+function verificar(event) {
+
+    if (!jogoEmAndamento) return;
+
+    var cell = event.target;
+    if (cell.className !== "flag") {
+        var linha = cell.parentNode.rowIndex;
+        var coluna = cell.cellIndex;
+
+        if (firstPlay) {
+            firstPlay = false;
+            gerarBombas(linha, coluna);
+            gerarNumeros();
+
+            if (parseInt(dificuldade.value) == 0) {
+                start();
+            }
+            else {
+                let tempo = bombas * 730 + 32700;
+                startT(tempo);
+                //pause();
+            }
+        }
+
+
+        switch (matriz[linha][coluna]) {
+            case -1:
+                mostrarBombas();
+                cell.style.backgroundColor = "red";
+                tabela.onclick = undefined;
+                tabela.oncontextmenu = undefined;
+                pause();
+                clearTimeout(trapacaTimeout);
+                jogoEmAndamento = false;
+                //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
+                document.getElementById('bombCount').innerText = "Pontos: 010";
+                break;
+            case 0:
+                cell.innerHTML = matriz[linha][coluna];
+                cell.className = "n" + matriz[linha][coluna];
+                cell.classList.add("blank");
+                limparCelulas(linha, coluna);
+                break;
+            default:
+                cell.innerHTML = matriz[linha][coluna];
+                cell.className = "n" + matriz[linha][coluna];
+                cell.classList.add("revelado");
+        }
+
+    }
+}
+function fimDeJogo() {
+    jogoEmAndamento = false;
+    pause();
+
+    alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
+}
+function registerEvents() {
+    iniciar_Jogo();
+    var diff = document.getElementById("dificuldade");
+    diff.onchange = iniciar_Jogo;
+}
+
+
+function clampInput(inp, min, max) {
+    if (inp.value < min)
+        inp.value = min;
+    else if (inp.value > max)
+        inp.value = max;
+    else {
+        inp.value = Math.floor(inp.value)
+    }
+}
