@@ -240,10 +240,8 @@ function bandeira(event) {
     }
 
     updateBombCounter();
-    console.log("correctFlags: " + correctFlags);
-    if (auxBombas === correctFlags) {
-        fimDeJogo();
-    }
+    //console.log("correctFlags: " + correctFlags+" bombas: "+bombas);
+    
 
     return false;
 }
@@ -384,14 +382,23 @@ function verificar(event) {
                 cell.classList.add("revelado");
         }
 
+        fimDeJogo();
     }
 }
 function fimDeJogo() {
-    jogoEmAndamento = false;
-    pause();
 
-    alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
+    celulas = document.querySelectorAll(".blank, .revelado");
+    
+    if (celulas.length === linhas*colunas - auxBombas)
+    {
+        jogoEmAndamento = false;
+        pause();
+        alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
+        return true;
+    }
+    return false;
 }
+
 function registerEvents() {
     iniciar_Jogo();
     var diff = document.getElementById("dificuldade");
@@ -408,3 +415,6 @@ function clampInput(inp, min, max) {
         inp.value = Math.floor(inp.value)
     }
 }
+
+var celulas
+
