@@ -268,8 +268,6 @@ function limparCelulas(l, c) {
                             cell.className = "blank";
                             limparCelulas(i, j);
                             break;
-                        case 8:
-                            alert("Parabéns, você achou o 8!");
                         default:
                             if (cell.className === "flag") {
                                 if (bombas <= auxBombas) {
@@ -380,6 +378,8 @@ function verificar(event) {
                 cell.classList.add("blank");
                 limparCelulas(linha, coluna);
                 break;
+            case 8:
+                alert("Parabéns, você achou o 8!");
             default:
                 cell.innerHTML = matriz[linha][coluna];
                 cell.className = "n" + matriz[linha][coluna];

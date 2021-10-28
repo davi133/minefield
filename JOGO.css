@@ -297,6 +297,7 @@ iframe
 
 .n1 {
     color: blue;
+	
 }
 .n2 {
     color: green;
@@ -317,8 +318,12 @@ iframe
     color: orange;
 }
 .n8 {
-    color: tomato;
+	color: blue;
+	background-color: gold !important;
+	border-color: goldenrod  !important;
+	font-weight: bolder
 }
+
 
 /*copiado de https://stackoverflow.com/questions/3779534/how-do-i-disable-text-selection-with-css-or-javascript */
 .noselect 
