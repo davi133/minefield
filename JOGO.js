@@ -64,6 +64,7 @@ function iniciar_Jogo() {
         
 
     }
+    pauseClock();
 }
 
 
@@ -301,7 +302,7 @@ function verificar(event) {
         switch (matriz[linha][coluna]) {
             case -1:
                derrota(cell);
-                break;
+               break;
             case 0:
                 cell.innerHTML = matriz[linha][coluna];
                 cell.className = "n" + matriz[linha][coluna];
@@ -335,7 +336,6 @@ function fimDeJogo() {
 function derrota(cell = null)
 {
 	mostrarBombas();
-    cell.style.backgroundColor = "red";
     tabela.onclick = undefined;
     tabela.oncontextmenu = undefined;
     pauseClock();
@@ -344,14 +344,15 @@ function derrota(cell = null)
     //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
     document.getElementById('bombCount').innerText = "Pontos: 010";
 	
-	try
-	{
-		cell.style.backgroundColor = "red";
-	}
-	catch (e)
-	{
+	try{
+        cell.style.backgroundColor = "red";
+    }
+    catch (e)
+    {
+        //do nothing;
+    }
 		
-	}
+	
     
 }
 
