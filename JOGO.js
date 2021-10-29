@@ -300,15 +300,7 @@ function verificar(event) {
 
         switch (matriz[linha][coluna]) {
             case -1:
-                mostrarBombas();
-                cell.style.backgroundColor = "red";
-                tabela.onclick = undefined;
-                tabela.oncontextmenu = undefined;
-                pauseClock();
-                clearTimeout(trapacaTimeout);
-                jogoEmAndamento = false;
-                //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
-                document.getElementById('bombCount').innerText = "Pontos: 010";
+               derrota(cell);
                 break;
             case 0:
                 cell.innerHTML = matriz[linha][coluna];
@@ -339,6 +331,28 @@ function fimDeJogo() {
         return true;
     }
     return false;
+}
+function derrota(cell = null)
+{
+	mostrarBombas();
+    cell.style.backgroundColor = "red";
+    tabela.onclick = undefined;
+    tabela.oncontextmenu = undefined;
+    pauseClock();
+    clearTimeout(trapacaTimeout);
+    jogoEmAndamento = false;
+    //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
+    document.getElementById('bombCount').innerText = "Pontos: 010";
+	
+	try
+	{
+		cell.style.backgroundColor = "red";
+	}
+	catch (e)
+	{
+		
+	}
+    
 }
 
 function registerEvents() {
@@ -447,6 +461,7 @@ function setTimeOnClock(tempo=0)
         document.getElementById('seconds').innerText = "00";
         document.getElementById('milliseconds').innerText = "000";
         //console.log("hora de parar, "+gameTime);
+		derrota();
         return;
     }
     mili = tempo %1000;
@@ -465,8 +480,8 @@ function resumeClock()
     pauseClock();
     cronometro = setInterval(function goTimer()
     {
-        setTimeOnClock(gameTime+10);
-    },10);
+        setTimeOnClock(gameTime+35);
+    },34);
 }
 
 function resumeClockBackwards()
@@ -474,8 +489,8 @@ function resumeClockBackwards()
     pauseClock();
     cronometro = setInterval(function goTimer()
     {
-        setTimeOnClock(gameTime-10);
-    },10);
+        setTimeOnClock(gameTime-34);
+    },34);
 }
 
 function pauseClock()
