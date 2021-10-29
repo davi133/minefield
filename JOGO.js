@@ -1,4 +1,4 @@
-var linhas, colunas, bombas, matriz, tabela, minutos, segundos, milisegundos, cron, pontuacao, dimensao, dificuldade, auxBombas, mostra;
+var linhas, colunas, bombas, matriz, tabela, pontuacao, dimensao, dificuldade, auxBombas, mostra;
 var correctFlags = 0;
 var jogoEmAndamento = false;
 var trapacaTimeout;
@@ -41,7 +41,7 @@ function iniciar_Jogo() {
     }
     else {
         console.log("comecou");
-        reset();
+        setTimeOnClock(0);
         document.getElementById('bombCount').innerText = "Pontos: 000";
         tabela = document.getElementById("tabela");
         tabela.onclick = verificar;
@@ -57,76 +57,13 @@ function iniciar_Jogo() {
         
         gerarTabela(linhas, colunas);
 
+        if (parseInt(dificuldade.value) == 1) {
+            let tempo = bombas * 730 + 32700;
+            setTimeOnClock(tempo);
+        }
+        
+
     }
-}
-
-function start() {
-    pause();
-    cron = setInterval(function timer() {
-        if ((milisegundos += 10) == 1000) {
-            milisegundos = 0;
-            segundos++;
-        }
-
-        if (segundos == 60) {
-            segundos = 0;
-            minutos++;
-        }
-        document.getElementById('minutes').innerText = returnData(minutos);
-        document.getElementById('seconds').innerText = returnData(segundos);
-        document.getElementById('milliseconds').innerText = returnData(milisegundos);
-    }, 10);
-}
-
-function startT(input) {
-    pause();
-    var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
-    cron = setInterval(function () {
-
-        milisegundos = start - Date.now();
-        if (milisegundos < 2) {
-
-            mostrarBombas();
-            tabela.onclick = undefined;
-            tabela.oncontextmenu = undefined;
-            alert("Você perdeu!\n O cronômetro zerou!");
-            document.getElementById('bombCount').innerText = "Pontos: 010";
-            milisegundos = 0;
-            pause();
-
-        }
-
-        segundos = parseInt(milisegundos / 1000);
-        minutos = parseInt(segundos / 60);
-        segundos = segundos - minutos * 60;
-
-        milisegundos = milisegundos - (minutos * 60000);
-        milisegundos -= segundos * 1000;
-
-        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2,'0');
-        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2,'0');
-        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4,'0');
-
-
-
-    }, 10);
-}
-
-function returnData(input) {
-    return input > 10 ? input : `0${input}`;
-}
-
-function pause() {
-    clearInterval(cron);
-}
-function reset() {
-    pause();
-    minutos = 0;
-    segundos = 0;
-    milisegundos = 0;
-    document.getElementById('minutes').innerText = '00';
-    document.getElementById('seconds').innerText = '00';
-    document.getElementById('milliseconds').innerText = '0000';
 }
 
 
@@ -350,12 +287,13 @@ function verificar(event) {
             gerarNumeros();
 
             if (parseInt(dificuldade.value) == 0) {
-                start();
+                setTimeOnClock(0);
+                resumeClock();
             }
             else {
                 let tempo = bombas * 730 + 32700;
-                startT(tempo);
-                //pause();
+                setTimeOnClock(tempo);
+                resumeClockBackwards();
             }
         }
 
@@ -366,7 +304,7 @@ function verificar(event) {
                 cell.style.backgroundColor = "red";
                 tabela.onclick = undefined;
                 tabela.oncontextmenu = undefined;
-                pause();
+                pauseClock();
                 clearTimeout(trapacaTimeout);
                 jogoEmAndamento = false;
                 //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
@@ -396,8 +334,8 @@ function fimDeJogo() {
     if (celulas.length === linhas*colunas - auxBombas)
     {
         jogoEmAndamento = false;
-        pause();
-        alert("Você venceu!\nTempo: " + segundos + ":" + milisegundos);
+        pauseClock();
+        alert("Você venceu!\nTempo: "+min+":" + seg + ":" + mili);
         return true;
     }
     return false;
@@ -409,7 +347,6 @@ function registerEvents() {
     diff.onchange = iniciar_Jogo;
 }
 
-
 function clampInput(inp, min, max) {
     if (inp.value < min)
         inp.value = min;
@@ -420,5 +357,128 @@ function clampInput(inp, min, max) {
     }
 }
 
+//old Clock functions
+var  minutos, segundos, milisegundos, cron;
+//obsoleto
+function start() { 
+    pause();
+    cron = setInterval(function timer() {
+        if ((milisegundos += 10) == 1000) {
+            milisegundos = 0;
+            segundos++;
+        }
+
+        if (segundos == 60) {
+            segundos = 0;
+            minutos++;
+        }
+        document.getElementById('minutes').innerText = returnData(minutos);
+        document.getElementById('seconds').innerText = returnData(segundos);
+        document.getElementById('milliseconds').innerText = returnData(milisegundos);
+    }, 10);
+}
+//obsoleto
+function startT(input) { 
+    pause();
+    var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
+    cron = setInterval(function () {
+
+        milisegundos = start - Date.now();
+        if (milisegundos < 2) {
+
+            mostrarBombas();
+            tabela.onclick = undefined;
+            tabela.oncontextmenu = undefined;
+            alert("Você perdeu!\n O cronômetro zerou!");
+            document.getElementById('bombCount').innerText = "Pontos: 010";
+            milisegundos = 0;
+            pause();
+
+        }
+
+        segundos = parseInt(milisegundos / 1000);
+        minutos = parseInt(segundos / 60);
+        segundos = segundos - minutos * 60;
+
+        milisegundos = milisegundos - (minutos * 60000);
+        milisegundos -= segundos * 1000;
+
+        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2,'0');
+        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2,'0');
+        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4,'0');
 
 
+
+    }, 10);
+}
+//obsoleto?
+function returnData(input) {
+    return input > 10 ? input : `0${input}`;
+}
+//obsoleto
+function pause() {
+    clearInterval(cron);
+}
+//obsoleto
+function reset() {
+    pause();
+    minutos = 0;
+    segundos = 0;
+    milisegundos = 0;
+    document.getElementById('minutes').innerText = '00';
+    document.getElementById('seconds').innerText = '00';
+    document.getElementById('milliseconds').innerText = '0000';
+}
+
+
+//new Clock functions
+
+var min, seg, mili, cronometro, gameTime=0;
+
+function setTimeOnClock(tempo=0)
+{
+    gameTime=tempo;
+
+    if (gameTime <0)
+    {
+        pauseClock();
+        gameTime=0;
+        document.getElementById('minutes').innerText = "00";
+        document.getElementById('seconds').innerText = "00";
+        document.getElementById('milliseconds').innerText = "000";
+        //console.log("hora de parar, "+gameTime);
+        return;
+    }
+    mili = tempo %1000;
+    seg = Math.floor(tempo / 1000);
+    min = Math.floor(seg/60);
+    seg = seg %60;
+
+    //console.log("Time: "+min+":"+seg+":"+mili);
+    document.getElementById('minutes').innerText = String(min).padStart(2,'0');
+    document.getElementById('seconds').innerText = String(seg).padStart(2,'0');
+    document.getElementById('milliseconds').innerText = String(mili).padStart(3,'0');
+}
+
+function resumeClock()
+{
+    pauseClock();
+    cronometro = setInterval(function goTimer()
+    {
+        setTimeOnClock(gameTime+10);
+    },10);
+}
+
+function resumeClockBackwards()
+{
+    pauseClock();
+    cronometro = setInterval(function goTimer()
+    {
+        setTimeOnClock(gameTime-10);
+    },10);
+}
+
+function pauseClock()
+{
+    clearInterval(cronometro);
+}
