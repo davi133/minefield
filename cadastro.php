@@ -37,8 +37,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     if(empty(trim($_POST["password"]))){
         $password_err = "Digite a senha";     
-    } elseif(strlen(trim($_POST["password"])) < 6){
-        $password_err = "A senha deve ter 6 caracteres ou mais";
+    } elseif(strlen(trim($_POST["password"])) < 8){
+        $password_err = "A senha deve ter 8 caracteres ou mais";
     } else{
         $password = trim($_POST["password"]);
     }
