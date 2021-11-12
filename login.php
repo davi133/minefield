@@ -8,15 +8,15 @@ if(isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true){
  
 require_once "config.php";
  
-$username = $password = "";
-$username_err = $password_err = $login_err = "";
+$email = $password = "";
+$email_err = $password_err = $login_err = "";
  
 if($_SERVER["REQUEST_METHOD"] == "POST"){
  
-    if(empty(trim($_POST["username"]))){
-        $username_err = "Digite o usuário.";
+    if(empty(trim($_POST["email"]))){
+        $email_err = "Digite o e-mail.";
     } else{
-        $username = trim($_POST["username"]);
+        $email = trim($_POST["email"]);
     }
     
     if(empty(trim($_POST["password"]))){
@@ -25,26 +25,26 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $password = trim($_POST["password"]);
     }
     
-    if(empty($username_err) && empty($password_err)){
-        $sql = "SELECT id, username, password FROM users WHERE username = ?";
+    if(empty($email_err) && empty($password_err)){
+        $sql = "SELECT id, email, password FROM users WHERE email = ?";
         
         if($stmt = mysqli_prepare($link, $sql)){
-            mysqli_stmt_bind_param($stmt, "s", $param_username);
+            mysqli_stmt_bind_param($stmt, "s", $param_email);
             
-            $param_username = $username;
+            $param_email = $email;
             
             if(mysqli_stmt_execute($stmt)){
                 mysqli_stmt_store_result($stmt);
                 
                 if(mysqli_stmt_num_rows($stmt) == 1){                    
-                    mysqli_stmt_bind_result($stmt, $id, $username, $password2);
+                    mysqli_stmt_bind_result($stmt, $id, $email, $password2);
                     if(mysqli_stmt_fetch($stmt)){
                         if($password == $password2){
                             session_start();
                             
                             $_SESSION["loggedin"] = true;
                             $_SESSION["id"] = $id;
-                            $_SESSION["username"] = $username;                            
+                            $_SESSION["email"] = $email;                            
                             
                             header("location: JOGO.html");
                         } else{
@@ -97,8 +97,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 E-mail:
             </label>
             <br>
-            <input type="text" name="username" placeholder="exemplo@email.com" class="form-control <?php echo (!empty($username_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $username; ?>">
-            <span class="invalid-feedback"><?php echo $username_err; ?></span>
+            <input type="text" name="email" placeholder="exemplo@email.com" class="form-control <?php echo (!empty($email_err)) ? 'is-invalid' : ''; ?>" value="<?php echo $email; ?>">
+            <span class="invalid-feedback"><?php echo $email_err; ?></span>
             <br><br>
             <label>
                 Senha:
@@ -110,7 +110,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
             <!--Será mudado para botão quando implementado javascript-->
             <input type="submit" id="botaolink" value="Login">
             <br><br>
-            <a href="cadastro.html">Criar Conta</a>
+            <a href="cadastro.php">Criar Conta</a>
             
         </form>
         
