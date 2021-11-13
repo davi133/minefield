@@ -36,11 +36,9 @@ if(isset($_POST['acao'])){
 
 
 
-if(empty($username_err) && empty($password_err)){
- echo "<p>aaaaa</p>";
-            $param_username = $username;
+            $param_username = trim($_POST["username"]);
           //  $param_password = password_hash($password, PASSWORD_DEFAULT); 
-            $param_password = $password;
+            $param_password = trim($_POST["password"]);;
             $param_nome = trim($_POST["nome"]);
             $param_email = trim($_POST["email"]);
             $param_data_de_nascimento = trim($_POST["data"]);
@@ -73,7 +71,7 @@ echo $e;
 
 header("Location: login.php");
 
-}
+
 }
 
 /*require_once "config.php";
