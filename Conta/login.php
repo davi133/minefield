@@ -35,11 +35,11 @@ if(!isset($_POST["email"]) || empty(trim($_POST["email"]))){
     if($sql->rowCount() == 1){
             $info = $sql->fetch();
 
-            if($senha == $info['password']){
+            if($senha == $info['senha']){
                 $_SESSION['login'] = true; //Se for true então o usuário pode ficar logado.
                 $_SESSION['id'] = $info['id']; //Recuperamos o id.
                 $_SESSION['usuario'] = $info['email']; //Recuperamos o usuário.
-                header("Location: JOGO.php");  //Redirecionamos o usuário para uma página privada que somente usuários logados podem acessar.
+                header("Location: ../Jogo/JOGO.php");  //Redirecionamos o usuário para uma página privada que somente usuários logados podem acessar.
                 die();
             }
             else{
