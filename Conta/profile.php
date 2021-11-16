@@ -6,7 +6,7 @@
     <meta charset="utf-8"/>
     <link rel="stylesheet" href="../estilo_basico.css">
     <link rel="stylesheet" href="profile.css">
-    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="../icon.png" type="image/x-icon">
 </head>
 
 <body>

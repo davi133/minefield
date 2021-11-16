@@ -5,7 +5,8 @@
     <title>📋 Ranking</title>
     <meta charset="utf-8"/>
     <link rel="stylesheet" href="leaderboard.css">
-    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../estilo_basico.css">
+    <link rel="shortcut icon" href="../icon.png" type="image/x-icon">
 </head>
 
 <body>

@@ -5,7 +5,7 @@
 	<meta charset="utf-8" />
 	<title>💣 Play</title>
 	<script src="JOGO.js"></script>
-	<link rel="shortcut icon" href="icon.png" type="image/x-icon">
+	<link rel="shortcut icon" href="../icon.png" type="image/x-icon">
 	<link rel="stylesheet" href="JOGO.css" type="text/css">
 
 
