@@ -76,12 +76,13 @@ if (isset($_POST['acao'])) {
     <meta charset="utf-8" />
     <link rel="shortcut icon" href="../icon.png" type="image/x-icon">
     <link rel="stylesheet" href="../estilo_basico.css">
+    <script src="cadastro.js"></script>
     <!--link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"-->
 </head>
 
 <body style="background-color: #E9E7D8;">
 
-    <form id="panel" class="window" method="post">
+    <form id="panel" class="window" method="post" name = "fCadastro" onsubmit="return validar()">
         <div class="title-bar">
             <h2>Cadastro</h2>
         </div>
@@ -106,12 +107,12 @@ if (isset($_POST['acao'])) {
 
         <label>E-Mail
             <br>
-            <input type="text" name="email" placeholder="exemplo@email.com"></label>
+            <input type="email" name="email" placeholder="exemplo@email.com"></label>
 
         <br><br>
         <label>Nome de usuário:
             <br>
-            <input type="text" name="username" placeholder="Nome que aparecerá no placar" style="border-color: <?php echo (!empty($password_err)) ? '#dc3545' : '#ced4da'; ?>;" value="<?php echo $username; ?>"></label>
+            <input type="text" name="username" placeholder="Nome que aparecerá no placar" style="border-color: <?php echo (!empty($username_err)) ? '#dc3545' : '#ced4da'; ?>;" value="<?php echo $username; ?>"></label>
         <br><br>
 
         <label>Senha:

@@ -85,7 +85,7 @@ if(!isset($_POST["email"]) || empty(trim($_POST["email"]))){
             <label>
                 E-mail:
             <br>
-            <input type="text" name="email" placeholder="exemplo@email.com" c></label>
+            <input type="email" name="email" placeholder="exemplo@email.com" c></label>
             <br><br>
             
             <label>
