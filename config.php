@@ -13,7 +13,9 @@ if($link === false){
 
 */
 
-
+/*
+    ARQUIVO FORA DE USO?
+*/
 
 $sname = "localhost";
 $uname = "myuser";
