@@ -6,7 +6,13 @@
 	<title>💣 Play</title>
 	<script src="JOGO.js"></script>
 	<link rel="shortcut icon" href="../icon.png" type="image/x-icon">
+	
+	
+	<link rel="stylesheet" href="../estilo_basico.css" type="text/css">
+	
 	<link rel="stylesheet" href="JOGO.css" type="text/css">
+	
+	
 
 
 
@@ -14,13 +20,12 @@
 
 <body onload = "registerEvents()">
 
-	<nav id="menu">
-		<ul>
-			<li><a href="../Conta/profile.php">Profile</a></li>
-			<li><a href="../Jogo/leaderboard.php">Leaderboard</a></li>
-			<li><a href="../Conta/login.php">Logout</a></li>
-		</ul>
-	</nav>
+	
+	<?php 
+		$_GET['AQUI']='JOGO';
+		include '../nav.php';
+	?>
+
 
 	<div id="WrapperConfigGame">
 
@@ -57,7 +62,7 @@
 				<button onclick="registerEvents();" id="botaolink" >Começar</button>
 
 
-				<br /><br />
+				<br />
 			</div>
 
 			<div id="historico" class="window">

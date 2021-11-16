@@ -10,12 +10,10 @@
 </head>
 
 <body>
-	<nav id="menu">
-    <ul>
-        <li><a href="../Jogo/JOGO.php">Play</a></li>
-        <li><a href="../Jogo/leaderboard.php">Leaderboard</a></li>
-        <li><a href="../Conta/login.php">Logout</a></li>
-    </ul>
+    <?php   
+		$_GET['AQUI']='profile';
+		include '../nav.php';
+	?>
 </nav>
 
 <br>

@@ -19,7 +19,7 @@ input
 }
 label
 {  
-    display: inline-block;
+    display: inline;
     width: 300px;
 }
 .alert
