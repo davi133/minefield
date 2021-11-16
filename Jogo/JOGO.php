@@ -1,3 +1,11 @@
+<?php 
+session_start();
+include "../verificarSessao.php"
+
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="pt">
 

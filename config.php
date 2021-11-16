@@ -16,7 +16,7 @@ if($link === false){
 /*
     ARQUIVO FORA DE USO?
 */
-
+/*
 $sname = "localhost";
 $uname = "myuser";
 $pwd = "mypassword";
@@ -29,6 +29,6 @@ echo "Connection failed: " . $e->getMessage();
 }
 
 
-?>
+?>*/
 
 

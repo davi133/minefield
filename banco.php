@@ -19,7 +19,7 @@ function acessarBanco()
         email varchar (40) not null,
         senha varchar (30) not null,
         data_de_nascimento DATE not null, 
-        cpf bigint );');
+        cpf varchar(14) not null);');
     $conn->exec('CREATE TABLE IF NOT EXISTS resultados
     (
         id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
