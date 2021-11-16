@@ -1,4 +1,4 @@
-<?php 
+<?php
 session_start();
 include "../verificarSessao.php"
 
@@ -14,24 +14,19 @@ include "../verificarSessao.php"
 	<title>💣 Play</title>
 	<script src="JOGO.js"></script>
 	<link rel="shortcut icon" href="../icon.png" type="image/x-icon">
-	
-	
+
 	<link rel="stylesheet" href="../estilo_basico.css" type="text/css">
-	
+
 	<link rel="stylesheet" href="JOGO.css" type="text/css">
-	
-	
-
-
 
 </head>
 
-<body onload = "registerEvents()">
+<body onload="registerEvents()">
 
-	
-	<?php 
-		$_GET['AQUI']='JOGO';
-		include '../nav.php';
+
+	<?php
+	$_GET['AQUI'] = 'JOGO';
+	include '../nav.php';
 	?>
 
 
@@ -48,15 +43,15 @@ include "../verificarSessao.php"
 				<br />
 				Dimensões
 				<br /><br />
-				<label id="xaxis" >Linhas: </label>
-				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50"  value = "10" onchange="clampInput(this,10,50)" required/>
+				<label id="xaxis">Linhas: </label>
+				<input id="xaxisInput" class="dim" placeholder="10" type="number" min="10" max="50" value="10" onchange="clampInput(this,10,50)" required />
 				<br /><br />
-				<label id="yaxis" >Colunas: </label>
-				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10"	max="50" value = "10" onchange="clampInput(this,10,50)" required/> 
+				<label id="yaxis">Colunas: </label>
+				<input id="yaxisInput" class="dim" placeholder="10" type="number" min="10" max="50" value="10" onchange="clampInput(this,10,50)" required />
 				<br /><br />
 
 				<label id="bombNum">Minas (%): </label>
-				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" value = "10" onchange="clampInput(this,10,30)" required/>
+				<input class="dim" placeholder="10" id="numBomba" type="number" min="10" max="30" value="10" onchange="clampInput(this,10,30)" required />
 
 				<br /><br />
 				<label for="dificuldade">Dificuldade: </label>
@@ -67,7 +62,7 @@ include "../verificarSessao.php"
 				<br />
 				<br />
 
-				<button onclick="registerEvents();" id="botaolink" >Começar</button>
+				<button onclick="registerEvents();" id="botaolink">Começar</button>
 
 
 				<br />
@@ -135,9 +130,9 @@ include "../verificarSessao.php"
 						<td>1:05</td>
 					</tr>
 				</table>
-		
+
 			</div>
-			
+
 
 
 		</div>
@@ -153,26 +148,26 @@ include "../verificarSessao.php"
 							<span id="seconds">00</span>:
 							<span id="milliseconds">0000</span>
 						</label>
-						<label id="tileCount" class ="counter">Minas: 000</label>
-						<label id="bombCount" class ="counter" style="width: 120px;display: none;">Pontos: 000</label>
+						<label id="tileCount" class="counter">Minas: 000</label>
+						<label id="bombCount" class="counter" style="width: 120px;display: none;">Pontos: 000</label>
 
 
 
 					</form>
 					<button type="button" id="pauseButton" onclick="pause()" style="display: none;">pausar</button>
-					<button type="button" id="resetButton" onclick="registerEvents()" >Reset</button>
+					<button type="button" id="resetButton" onclick="registerEvents()">Reset</button>
 
 				</div>
-				<div style ="clear: both;" id="OJogo">
+				<div style="clear: both;" id="OJogo">
 					<table id="tabela"></table>
 				</div>
-				<button onclick="trapacear()" id ="trapacaBotao" >Trapacear</button>
+				<button onclick="trapacear()" id="trapacaBotao">Trapacear</button>
 			</div>
 		</div>
 
 	</div>
 
-	
+
 
 </body>
 

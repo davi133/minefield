@@ -1,0 +1,42 @@
+<?php 
+session_start();
+include "../banco.php";
+
+    $bd = acessarBanco();    
+
+    $id_Jogador = $_SESSION['id'];
+    $tam_x = $_POST['tam_x'];
+    $tam_y = $_POST['tam_y'];
+    $qtd_bombas = $_POST['qtd_bombas'];
+    $tempo = $_POST['tempo'];
+    $vitoria = $_POST['vitoria'];
+
+
+    $sql = 'INSERT INTO resultados(id_jogador, tam_x, tam_y, qtd_bombas, tempo, vitoria)
+    VALUES (:id_jogador, :tam_x, :tam_y, :qtd_bombas, :tempo, :vitoria)';
+
+    try {
+        $query = $bd->prepare($sql);
+        $query->bindValue(':id_jogador', $id_Jogador, PDO::PARAM_STR);
+        $query->bindValue(':tam_x', $tam_x, PDO::PARAM_STR);
+        $query->bindValue(':tam_y', $tam_y, PDO::PARAM_STR);
+        $query->bindValue(':qtd_bombas', $qtd_bombas, PDO::PARAM_STR);
+        $query->bindValue(':tempo', $tempo, PDO::PARAM_STR);
+        $query->bindValue(':vitoria', $vitoria, PDO::PARAM_STR);
+
+        $result = "";
+        if($query->execute()){
+            $result = "sucesso";
+        }else{
+            $result = "fracasso";
+        }
+        $array = ['result'=>$result,'size'=>$tam_x * $tam_y, 'bombas'=>$qtd_bombas,'vitoria'=>$vitoria,'tempo'=>$tempo];
+        echo json_encode($array);
+
+
+
+    } catch (Exception $e) {
+        echo $e->getMessage();
+    }
+
+?>

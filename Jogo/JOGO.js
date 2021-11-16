@@ -40,7 +40,7 @@ function iniciar_Jogo() {
 
     }
     else {
-        console.log("comecou");
+
         setTimeOnClock(0);
         document.getElementById('bombCount').innerText = "Pontos: 000";
         tabela = document.getElementById("tabela");
@@ -54,14 +54,14 @@ function iniciar_Jogo() {
         bombas = parseInt(linhas * colunas * pMinas / 100);
         document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
         auxBombas = parseInt(linhas * colunas * pMinas / 100);
-        
+
         gerarTabela(linhas, colunas);
 
         if (parseInt(dificuldade.value) == 1) {
             let tempo = bombas * 730 + 32700;
             setTimeOnClock(tempo);
         }
-        
+
 
     }
     pauseClock();
@@ -101,7 +101,7 @@ function mostrarMatriz() {
 }
 
 function gerarBombas(l, c) {
-    console.clear();
+
     for (var i = 0; i < auxBombas;) {
 
         var linha = Math.floor((Math.random() * linhas));
@@ -111,11 +111,11 @@ function gerarBombas(l, c) {
 
             if (tabela.rows[linha].cells[coluna].className == "flag") {
                 correctFlags += 1;
-                console.log("correctFlags: " + correctFlags);
+
             }
 
             matriz[linha][coluna] = -1;
-            console.log("bomba[" + i + "] em linha: " + linha + " coluna: " + coluna);
+
             i++;
         }
     }
@@ -140,7 +140,7 @@ function gerarNumeros() {
                 gerarNumero(i, j);
             }
             if (matriz[i][j] === 8)
-            alert("Jogue na Mega-Sena, tem um 8 no seu tabuleiro");
+                alert("Jogue na Mega-Sena, tem um 8 no seu tabuleiro");
         }
     }
 }
@@ -180,8 +180,8 @@ function bandeira(event) {
     }
 
     updateBombCounter();
-    //console.log("correctFlags: " + correctFlags+" bombas: "+bombas);
-    
+
+
 
     return false;
 }
@@ -301,8 +301,9 @@ function verificar(event) {
 
         switch (matriz[linha][coluna]) {
             case -1:
-               derrota(cell);
-               break;
+                //console.log("derrota1");
+                derrota(cell);
+                break;
             case 0:
                 cell.innerHTML = matriz[linha][coluna];
                 cell.className = "n" + matriz[linha][coluna];
@@ -320,22 +321,40 @@ function verificar(event) {
         fimDeJogo();
     }
 }
+let xhttp;
 function fimDeJogo() {
     var celulas
     celulas = document.querySelectorAll(".blank, .revelado");
-    
-    if (celulas.length === linhas*colunas - auxBombas)
-    {
+
+    if (celulas.length === linhas * colunas - auxBombas) {
         jogoEmAndamento = false;
         pauseClock();
-        alert("Você venceu!\nTempo: "+min+":" + seg + ":" + mili);
+        alert("Você venceu!\nTempo: " + min + ":" + seg + ":" + mili);
+        xhttp = new XMLHttpRequest();
+        if (!xhttp) {
+            alert('Não foi possível criar um objeto XMLHttpRequest.');
+            return false;
+        }
+        xhttp.onreadystatechange = atualizarTabela;
+        xhttp.open('POST', 'inserir_resultado.php', true);
+        xhttp.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhttp.send('tam_x=' + encodeURIComponent(linhas)
+            + '&tam_y=' + encodeURIComponent(colunas)
+            + '&qtd_bombas=' + encodeURIComponent(auxBombas)
+            + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
+                ":" + String(seg).padStart(2, '0') +
+                "." + String(mili).padStart(3, '0'))
+            + '&vitoria=1');
+
+
+
         return true;
     }
     return false;
 }
-function derrota(cell = null)
-{
-	mostrarBombas();
+function derrota(cell = null) {
+
+    mostrarBombas();
     tabela.onclick = undefined;
     tabela.oncontextmenu = undefined;
     pauseClock();
@@ -343,20 +362,50 @@ function derrota(cell = null)
     jogoEmAndamento = false;
     //alert("Você perdeu!\nTempo: " + segundos + ":" + milisegundos);
     document.getElementById('bombCount').innerText = "Pontos: 010";
-	
-	try{
+    try {
         cell.style.backgroundColor = "red";
     }
-    catch (e)
-    {
+    catch (e) {
         //do nothing;
     }
-		
-	
+    
+    xhttp = new XMLHttpRequest();
+    if (!xhttp) {
+        alert('Não foi possível criar um objeto XMLHttpRequest.');
+        return false;
+    }
+    xhttp.onreadystatechange = atualizarTabela;
+    xhttp.open('POST', 'inserir_resultado.php', true);
+    xhttp.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhttp.send('tam_x=' + encodeURIComponent(linhas)
+        + '&tam_y=' + encodeURIComponent(colunas)
+        + '&qtd_bombas=' + encodeURIComponent(auxBombas)
+        + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
+            ":" + String(seg).padStart(2, '0') +
+            "." + String(mili).padStart(3, '0'))
+        + '&vitoria=0');
+
+
+}
+
+function atualizarTabela() {
+    
+        if (xhttp.readyState === XMLHttpRequest.DONE) {
+            //console.log (xhttp.readyState);
+            //console.log (xhttp.status);
+            if (xhttp.status === 200) {
+                //console.log(xhttp.responseText);
+                let resposta = JSON.parse(xhttp.responseText);
+                
+            }
+            else {
+                alert('Um problema ocorreu.');
+            }
+        }
     
 }
 
-function registerEvents() {
+function registerEvents(){
     iniciar_Jogo();
     var diff = document.getElementById("dificuldade");
     diff.onchange = iniciar_Jogo;
@@ -373,9 +422,9 @@ function clampInput(inp, min, max) {
 }
 
 //old Clock functions
-var  minutos, segundos, milisegundos, cron;
+var minutos, segundos, milisegundos, cron;
 //obsoleto
-function start() { 
+function start() {
     pause();
     cron = setInterval(function timer() {
         if ((milisegundos += 10) == 1000) {
@@ -393,7 +442,7 @@ function start() {
     }, 10);
 }
 //obsoleto
-function startT(input) { 
+function startT(input) {
     pause();
     var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
     cron = setInterval(function () {
@@ -418,9 +467,9 @@ function startT(input) {
         milisegundos = milisegundos - (minutos * 60000);
         milisegundos -= segundos * 1000;
 
-        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2,'0');
-        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2,'0');
-        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4,'0');
+        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2, '0');
+        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4, '0');
 
 
 
@@ -448,53 +497,46 @@ function reset() {
 
 //new Clock functions
 
-var min, seg, mili, cronometro, gameTime=0;
+var min, seg, mili, cronometro, gameTime = 0;
 
-function setTimeOnClock(tempo=0)
-{
-    gameTime=tempo;
+function setTimeOnClock(tempo = 0) {
+    gameTime = tempo;
 
-    if (gameTime <0)
-    {
+    if (gameTime < 0) {
         pauseClock();
-        gameTime=0;
+        gameTime = 0;
         document.getElementById('minutes').innerText = "00";
         document.getElementById('seconds').innerText = "00";
         document.getElementById('milliseconds').innerText = "000";
-        //console.log("hora de parar, "+gameTime);
-		derrota();
+
+        derrota();
         return;
     }
-    mili = tempo %1000;
+    mili = tempo % 1000;
     seg = Math.floor(tempo / 1000);
-    min = Math.floor(seg/60);
-    seg = seg %60;
+    min = Math.floor(seg / 60);
+    seg = seg % 60;
 
-    //console.log("Time: "+min+":"+seg+":"+mili);
-    document.getElementById('minutes').innerText = String(min).padStart(2,'0');
-    document.getElementById('seconds').innerText = String(seg).padStart(2,'0');
-    document.getElementById('milliseconds').innerText = String(mili).padStart(3,'0');
+
+    document.getElementById('minutes').innerText = String(min).padStart(2, '0');
+    document.getElementById('seconds').innerText = String(seg).padStart(2, '0');
+    document.getElementById('milliseconds').innerText = String(mili).padStart(3, '0');
 }
 
-function resumeClock()
-{
+function resumeClock() {
     pauseClock();
-    cronometro = setInterval(function goTimer()
-    {
-        setTimeOnClock(gameTime+35);
-    },34);
+    cronometro = setInterval(function goTimer() {
+        setTimeOnClock(gameTime + 35);
+    }, 34);
 }
 
-function resumeClockBackwards()
-{
+function resumeClockBackwards() {
     pauseClock();
-    cronometro = setInterval(function goTimer()
-    {
-        setTimeOnClock(gameTime-34);
-    },34);
+    cronometro = setInterval(function goTimer() {
+        setTimeOnClock(gameTime - 34);
+    }, 34);
 }
 
-function pauseClock()
-{
+function pauseClock() {
     clearInterval(cronometro);
 }
