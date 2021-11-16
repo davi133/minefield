@@ -1,4 +1,4 @@
-//poderiamos fazer uma função pra validar o cadastro antes de mandar pro servidor
+
 "user strict";
 
 function validar()

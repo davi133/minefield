@@ -44,17 +44,27 @@ if (isset($_POST['acao'])) {
 
 
         try {
-            $statement = $pdo->prepare('INSERT INTO users (nome_completo, email, username, senha ,data_de_nascimento, cpf ) VALUES (:nome_completo, :email, :username, :senha, :data_de_nascimento, :cpf)');
-
-            $statement->execute([
-                'nome_completo' => $param_nome,
-                'email' => $param_email,
-                'username' => $param_username,
-                'senha' => $param_password,
-                'data_de_nascimento' => $param_data_de_nascimento,
-                'cpf' => $param_cpf,
-            ]);
-            $status_cadastro = "cadastrado com sucesso;";
+            $sql = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+            $sql->execute([$param_email]);
+            if ($sql->rowCount() ==0)
+            {
+                $statement = $pdo->prepare('INSERT INTO users (nome_completo, email, username, senha ,data_de_nascimento, cpf ) 
+                                            VALUES (:nome_completo, :email, :username, :senha, :data_de_nascimento, :cpf)');
+                $statement->execute([
+                    'nome_completo' => $param_nome,
+                    'email' => $param_email,
+                    'username' => $param_username,
+                    'senha' => $param_password,
+                    'data_de_nascimento' => $param_data_de_nascimento,
+                    'cpf' => $param_cpf,
+                ]);
+                $status_cadastro = "cadastrado com sucesso;";
+            }
+            else
+            {
+                $status_cadastro_numerico = 0;
+                $status_cadastro = "esse email já está em uso";
+            }
         } catch (Exception $e) {
             $status_cadastro_numerico=0;
             $status_cadastro="algo deu errado";
