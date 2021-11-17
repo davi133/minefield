@@ -35,7 +35,7 @@ function desenharTabela()
     var hist = document.getElementById("hist");
     hist.innerHTML="";
     //console.log('bb');
-    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th><th style=\"width=8ch;\">Modo</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
+    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th><th style=\"width:8ch;\">Modo</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th style=\"width:92px;\">TEMPO</th> </tr>";
     
     for (let i=0;i<10;i++)
     {
