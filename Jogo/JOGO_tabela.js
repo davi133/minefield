@@ -20,7 +20,7 @@ function atualizarHistorico() {
         
         if (xhttp.status === 200) {
             historico = JSON.parse(xhttp.responseText);
-            console.log(historico[0]);
+            //console.log(historico[0]);
             desenharTabela();
         }
         else {
@@ -34,8 +34,8 @@ function desenharTabela()
 {
     var hist = document.getElementById("hist");
     hist.innerHTML="";
-    console.log('bb');
-    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
+    //console.log('bb');
+    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th><th style=\"width=8ch;\">Modo</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
     
     for (let i=0;i<10;i++)
     {
@@ -44,6 +44,7 @@ function desenharTabela()
             var res = historico[i]['vitoria']==1?'&#x2705':'&#x26D4';
             var tam = ""+historico[i]['tam_x'] +"x"+historico[i]['tam_y'];
             var bomb = ""+historico[i]['qtd_bombas'];
+            
             var tempo = historico[i]['tempo'];
             if (tempo.substring(3,5)=="00")
             {
@@ -54,13 +55,18 @@ function desenharTabela()
                 tempo = tempo.substring(3,12)
             }
             
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
+            var modalidade = historico[i]['modalidade'];
+            //console.log(modalidade);
+            if (modalidade=='N') modalidade="Normal"
+            else modalidade = "Rivotril"
+            
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
         }
         else{
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td> <td></td>  <td></td> <td></td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> </tr>";
         }
     }
-    console.log('cc');
+    //console.log('cc');
     
     
 

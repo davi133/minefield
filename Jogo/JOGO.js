@@ -58,6 +58,7 @@ function iniciar_Jogo() {
         gerarTabela(linhas, colunas);
 
         if (parseInt(dificuldade.value) == 1) {
+            //modo rivotril
             let tempo = bombas * 730 + 32700;
             setTimeOnClock(tempo);
         }
@@ -344,6 +345,7 @@ function fimDeJogo() {
             + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
                 ":" + String(seg).padStart(2, '0') +
                 "." + String(mili).padStart(3, '0'))
+            + '&modalidade='+encodeURIComponent((parseInt(dificuldade.value)==0?'N':'R'))
             + '&vitoria=1');
 
 
@@ -383,6 +385,7 @@ function derrota(cell = null) {
         + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
             ":" + String(seg).padStart(2, '0') +
             "." + String(mili).padStart(3, '0'))
+        + '&modalidade='+encodeURIComponent((parseInt(dificuldade.value)==0?'N':'R'))
         + '&vitoria=0');
 
 

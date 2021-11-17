@@ -29,6 +29,7 @@ function acessarBanco()
         tam_y TINYINT UNSIGNED NOT NULL,
         qtd_bombas SMALLINT NOT NULL,
         tempo TIME(3) NOT NULL DEFAULT \'00:00:00.000\',
+        modalidade VARCHAR(1) NOT NULL DEFAULT \'N\', /*N=normal, R=rivotril */
         vitoria TINYINT NOT NULL
     );');
     }
