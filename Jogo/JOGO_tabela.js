@@ -1,0 +1,68 @@
+var historico;
+
+function requisitarHistorico()
+{
+    //console.log('aa');
+    xhttp = new XMLHttpRequest();
+        if (!xhttp) {
+            alert('Não foi possível criar um objeto XMLHttpRequest.');
+            return false;
+        }
+        xhttp.onreadystatechange = atualizarHistorico;
+        xhttp.open('POST', 'resultados.php', true);
+        xhttp.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhttp.send('hist_usuario=1');
+}
+
+function atualizarHistorico() {
+    
+    if (xhttp.readyState === XMLHttpRequest.DONE) {
+        
+        if (xhttp.status === 200) {
+            historico = JSON.parse(xhttp.responseText);
+            console.log(historico[0]);
+            desenharTabela();
+        }
+        else {
+            alert('Um problema ocorreu.');
+        }
+    }
+
+}
+
+function desenharTabela()
+{
+    var hist = document.getElementById("hist");
+    hist.innerHTML="";
+    console.log('bb');
+    hist.innerHTML+= "<tr> <th>RES</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
+    
+    for (let i=0;i<10;i++)
+    {
+        if (i<historico.length)
+        {
+            var res = historico[i]['vitoria']==1?'V':'D';
+            var tam = ""+historico[i]['tam_x'] +"x"+historico[i]['tam_y'];
+            var bomb = ""+historico[i]['qtd_bombas'];
+            var tempo = historico[i]['tempo'];
+            if (tempo.substring(3,5)=="00")
+            {
+                tempo = tempo.substring(6,12)
+            }
+            else
+            {
+                tempo = tempo.substring(3,12)
+            }
+            
+            hist.innerHTML+= "<tr> <td>"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
+        }
+        else{
+            hist.innerHTML+= "<tr> <td></td> <td></td>  <td></td> <td></td> </tr>";
+        }
+    }
+    console.log('cc');
+    
+    
+
+
+}

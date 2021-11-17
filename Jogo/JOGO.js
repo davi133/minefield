@@ -2,7 +2,7 @@ var linhas, colunas, bombas, matriz, tabela, pontuacao, dimensao, dificuldade, a
 var correctFlags = 0;
 var jogoEmAndamento = false;
 var trapacaTimeout;
-
+let xhttp;
 
 "use strict";
 
@@ -321,7 +321,7 @@ function verificar(event) {
         fimDeJogo();
     }
 }
-let xhttp;
+
 function fimDeJogo() {
     var celulas
     celulas = document.querySelectorAll(".blank, .revelado");
@@ -336,7 +336,7 @@ function fimDeJogo() {
             return false;
         }
         xhttp.onreadystatechange = atualizarTabela;
-        xhttp.open('POST', 'inserir_resultado.php', true);
+        xhttp.open('POST', 'resultados.php', true);
         xhttp.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
         xhttp.send('tam_x=' + encodeURIComponent(linhas)
             + '&tam_y=' + encodeURIComponent(colunas)
@@ -375,7 +375,7 @@ function derrota(cell = null) {
         return false;
     }
     xhttp.onreadystatechange = atualizarTabela;
-    xhttp.open('POST', 'inserir_resultado.php', true);
+    xhttp.open('POST', 'resultados.php', true);
     xhttp.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhttp.send('tam_x=' + encodeURIComponent(linhas)
         + '&tam_y=' + encodeURIComponent(colunas)
@@ -395,7 +395,7 @@ function atualizarTabela() {
             //console.log (xhttp.status);
             if (xhttp.status === 200) {
                 //console.log(xhttp.responseText);
-                let resposta = JSON.parse(xhttp.responseText);
+                requisitarHistorico();
                 
             }
             else {
@@ -404,6 +404,7 @@ function atualizarTabela() {
         }
     
 }
+
 
 function registerEvents(){
     iniciar_Jogo();
@@ -540,3 +541,4 @@ function resumeClockBackwards() {
 function pauseClock() {
     clearInterval(cronometro);
 }
+

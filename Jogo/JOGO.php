@@ -13,16 +13,15 @@ include "../verificarSessao.php"
 	<meta charset="utf-8" />
 	<title>💣 Play</title>
 	<script src="JOGO.js"></script>
+	<script src="JOGO_tabela.js"></script>
 	<link rel="shortcut icon" href="../icon.png" type="image/x-icon">
-
 	<link rel="stylesheet" href="../estilo_basico.css" type="text/css">
-
 	<link rel="stylesheet" href="JOGO.css" type="text/css">
+	
 
 </head>
 
-<body onload="registerEvents()">
-
+<body onload="{registerEvents();requisitarHistorico();}">
 
 	<?php
 	$_GET['AQUI'] = 'JOGO';
@@ -69,11 +68,10 @@ include "../verificarSessao.php"
 			</div>
 
 			<div id="historico" class="window">
-
 				<div class="title-bar">
 					<h2>Histórico de partidas</h2>
 				</div>
-				<table>
+				<table id="hist">
 					<tr>
 						<th>RESULTADO</th>
 						<th>TAMANHO</th>

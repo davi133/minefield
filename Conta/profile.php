@@ -1,9 +1,69 @@
-<?php 
+<?php
 session_start();
-include "../verificarSessao.php"
+$username = $password = $nome = $email = $data = $cpf = "";
+$username_err = $password_err = "";
+$status_cadastro = "";
+$status_cadastro_numerico = 1; //0-ruim 1-bom
 
+include "../banco.php";
+$pdo = acessarBanco();
+
+if (isset($_POST['acao'])) {
+
+
+    if (empty(trim($_POST["username"]))) {
+        $status_cadastro_numerico = 0;
+        $status_cadastro = $username_err = "Digite o usuário";
+    } elseif (!preg_match('/^[a-zA-Z0-9_]+$/', trim($_POST["username"]))) {
+
+        $status_cadastro_numerico = 0;
+        $status_cadastro = $username_err = "O usuário só pode conter número, letras e caracteres especiais";
+    }
+
+
+    if (empty(trim($_POST["password"]))) {
+        $status_cadastro_numerico = 0;
+        $status_cadastro = $password_err = "Digite a senha";
+    } elseif (strlen(trim($_POST["password"])) < 8) {
+        $status_cadastro_numerico = 0;
+        $status_cadastro = $password_err = "A senha deve ter 8 caracteres ou mais";
+    } else {
+        $password = trim($_POST["password"]);
+    }
+
+
+    if ($status_cadastro_numerico == 1) {
+
+        $param_username = trim($_POST["username"]);
+        //$param_password = password_hash($password, PASSWORD_DEFAULT); 
+        $param_password = trim($_POST["password"]);
+        $param_nome = trim($_POST["nome"]);
+        $param_email = trim($_POST["email"]);
+        $param_data_de_nascimento = trim($_POST["data"]);
+        $param_cpf = trim($_POST["cpf"]);
+
+
+        try {
+                $statement = $pdo->prepare('UPDATE users SET nome_completo = :nome_completo, username = :username, email = :email, senha = :senha,data_de_nascimento = :data_de_nascimento, cpf = :cpf WHERE id= :id');
+                $statement->execute([
+                    'nome_completo' => $param_nome,
+                     'username' => $param_username,
+                    'email' => $param_email,
+                    'senha' => $param_password,
+                    'data_de_nascimento' => $param_data_de_nascimento,
+                    'cpf' => $param_cpf,
+                    'id' => $_SESSION['id'],
+                ]);
+                $status_cadastro = "atualizado com sucesso!";
+            
+        } catch (Exception $e) {
+            $status_cadastro_numerico=0;
+            $status_cadastro="Algo deu errado :(";
+            echo $e;
+        }
+    }
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="br">
     
@@ -24,44 +84,73 @@ include "../verificarSessao.php"
 
 <br>
 <br>
-    <div id ="panel" class = "window">
-       <div class="title-bar">
+		
+       
+           <form id="panel" class="window" method="post" name = "fCadastro" onsubmit="return validar()">
+        <div class="title-bar">
             <h2>Perfil</h2>
         </div>
-		<br/>
-        <img src="user.png" alt="">
+        <br/>
+
+         <img src="user.png" alt="">
         <br>
         <br>
-        <label>Nome Completo:</label>
+
+        <?php
+        if (!empty($status_cadastro)) {
+            $css_class = "";
+            if ($status_cadastro_numerico == 1) {
+                $css_class = "alerta_bom";
+            } else {
+                $css_class = "alert";
+            }
+
+            echo '<div class="' . $css_class . '">' . $status_cadastro . '</div>';
+        }
+        ?>
         <br>
-        <input type="text" placeholder="Insira Seu Nome"/>
+
+        <?php 
+        $pdo = acessarBanco();
+        $statement = $pdo->prepare("SELECT * FROM users WHERE id=:id");
+
+         $statement->execute([
+                    'id' => $_SESSION['id'],
+                ]);
+        $row = $statement->fetch();
+        ?>
+        <label>Nome Completo:
+            <br>
+            <input type="text" name="nome" class="entrada" placeholder="Insira Seu Nome" value="<?php echo $row['nome_completo']; ?>"></label>
         <br><br>
-        <label>E-Mail:</label>
-        <br>
-        <input type="email" placeholder="exemplo@email.com"/>
+
+        <label>E-Mail
+            <br>
+            <input type="email" name="email" placeholder="exemplo@email.com" value="<?php echo $row['email']; ?>"></label>
+
         <br><br>
-        <label>Nick Name:</label>
-        <br>
-        <label>aaaaaaa</label>
+        <label>Nome de usuário:
+            <br>
+            <input type="text" name="username" placeholder="Nome que aparecerá no placar" style="border-color: <?php echo (!empty($username_err)) ? '#dc3545' : '#ced4da'; ?>;" value="<?php echo $row['username']; ?>"></label>
         <br><br>
-        <label>Senha:</label>
-        <br>
-        <input type="password" placeholder="8 Caracteres"/>
+
+        <label>Senha:
+            <br>
+            <input type="password" name="password" placeholder="8 Caracteres" style="border-color: <?php echo (!empty($password_err)) ? '#dc3545' : '#ced4da'; ?>;" ></label>
         <br><br>
-        <label>Data de Nascimento:</label>
-        <br>
-        <label>05/02/1999</label>
+
+        <label>Data de Nascimento
+            <br>
+            <input type="date" name="data" value="<?php echo $row['data_de_nascimento']; ?>"></label>
         <br><br>
-        <label>CPF:</label>
-        <label>658.025.684.61</label>
-        <br>
-        <br>
-         <label>Telefone:</label>
-        <br>
-        <input type="tel" placeholder="(15) 89090-0909"/>
+
+        <label>CPF:
+            <br>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" value="<?php echo $row['cpf']; ?>"></label>
         <br><br><br>
-        <input type="submit" value="Atualizar cadastro"/>
-    </div>
+
+        <input type="submit" value="Alterar perfil" name="acao">
+    </form>
 </body>
 
 </html>

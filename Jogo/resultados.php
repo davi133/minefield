@@ -1,9 +1,27 @@
-<?php 
+<?php
 session_start();
 include "../banco.php";
 
-    $bd = acessarBanco();    
+$bd = acessarBanco();
 
+if (isset($_POST['hist_usuario'])) 
+{
+    $sql ='SELECT * FROM resultados WHERE id_jogador= :id_Jogador ORDER BY id DESC LIMIT 10';
+    $query = $bd->prepare($sql);
+    $query->bindValue(':id_Jogador',$_SESSION['id'],PDO::PARAM_STR);
+    $query->execute();
+    $num = $query->rowCount();
+    $array=Array();
+    
+    echo json_encode($query->fetchAll());
+    
+}
+elseif(isset($_POST['hist_ranking']))
+{
+
+}
+else 
+{
     $id_Jogador = $_SESSION['id'];
     $tam_x = $_POST['tam_x'];
     $tam_y = $_POST['tam_y'];
@@ -25,18 +43,16 @@ include "../banco.php";
         $query->bindValue(':vitoria', $vitoria, PDO::PARAM_STR);
 
         $result = "";
-        if($query->execute()){
+        if ($query->execute()) {
             $result = "sucesso";
-        }else{
+        } else {
             $result = "fracasso";
         }
-        $array = ['result'=>$result,'size'=>$tam_x * $tam_y, 'bombas'=>$qtd_bombas,'vitoria'=>$vitoria,'tempo'=>$tempo];
+        $array = ['result' => $result, 'sizex' => $tam_x, 'sizey' => $tam_y, 'bombas' => $qtd_bombas, 'vitoria' => $vitoria, 'tempo' => $tempo];
         echo json_encode($array);
-
-
-
     } catch (Exception $e) {
         echo $e->getMessage();
     }
+}
 
 ?>
