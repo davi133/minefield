@@ -131,7 +131,7 @@ if (isset($_POST['acao'])) {
         <br><br>
         <label>Nome de usuário:
             <br>
-            <input type="text" name="username" placeholder="Nome que aparecerá no placar" style="border-color: <?php echo (!empty($username_err)) ? '#dc3545' : '#ced4da'; ?>;" value="<?php echo $row['username']; ?>"></label>
+            <input type="text" name="username" placeholder="Nome que aparecerá no placar" style="border-color: <?php echo (!empty($username_err)) ? '#dc3545' : '#ced4da'; ?>;" value="<?php echo $row['username']; ?>" disabled></label>
         <br><br>
 
         <label>Senha:
@@ -141,12 +141,12 @@ if (isset($_POST['acao'])) {
 
         <label>Data de Nascimento
             <br>
-            <input type="date" name="data" value="<?php echo $row['data_de_nascimento']; ?>"></label>
+            <input type="date" name="data" value="<?php echo $row['data_de_nascimento']; ?>" disabled></label>
         <br><br>
 
         <label>CPF:
             <br>
-            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" value="<?php echo $row['cpf']; ?>"></label>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" value="<?php echo $row['cpf']; ?>"disabled></label>
         <br><br><br>
 
         <input type="submit" value="Alterar perfil" name="acao">
