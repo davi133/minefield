@@ -35,7 +35,7 @@ function desenharTabela()
     var hist = document.getElementById("hist");
     hist.innerHTML="";
     console.log('bb');
-    hist.innerHTML+= "<tr> <th>RES</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
+    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th>TEMPO</th> </tr>";
     
     for (let i=0;i<10;i++)
     {
@@ -54,10 +54,10 @@ function desenharTabela()
                 tempo = tempo.substring(3,12)
             }
             
-            hist.innerHTML+= "<tr> <td>"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td>"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
         }
         else{
-            hist.innerHTML+= "<tr> <td></td> <td></td>  <td></td> <td></td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td> <td></td>  <td></td> <td></td> </tr>";
         }
     }
     console.log('cc');
