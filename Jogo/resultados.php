@@ -18,9 +18,9 @@ if (isset($_POST['hist_usuario']))
 }
 elseif(isset($_POST['hist_ranking']))
 {
-
+    $sql ='SELECT * FROM resultados WHERE id_jogador= :id_Jogador ORDER BY id DESC LIMIT 10';
 }
-else 
+else // apenas inserir resultado
 {
     $id_Jogador = $_SESSION['id'];
     $tam_x = $_POST['tam_x'];
