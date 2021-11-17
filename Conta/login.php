@@ -86,7 +86,7 @@ else
         <label>
             E-mail:
             <br>
-            <input type="email" name="email" placeholder="exemplo@email.com" c></label>
+            <input type="email" name="email" placeholder="exemplo@email.com" value=" " default= " "></label>
         <br><br>
 
         <label>

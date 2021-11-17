@@ -41,7 +41,7 @@ function desenharTabela()
     {
         if (i<historico.length)
         {
-            var res = historico[i]['vitoria']==1?'V':'D';
+            var res = historico[i]['vitoria']==1?'&#x2705':'&#x26D4';
             var tam = ""+historico[i]['tam_x'] +"x"+historico[i]['tam_y'];
             var bomb = ""+historico[i]['qtd_bombas'];
             var tempo = historico[i]['tempo'];
@@ -54,7 +54,7 @@ function desenharTabela()
                 tempo = tempo.substring(3,12)
             }
             
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td>"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td> <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
         }
         else{
             hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td> <td></td>  <td></td> <td></td> </tr>";
