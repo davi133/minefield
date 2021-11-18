@@ -69,7 +69,7 @@ function iniciar_Jogo() {
 }
 function calcularTempoRivotril()
 {
-    return auxBombas * 730 + 32700;
+    return ((auxBombas * auxBombas) * 4 +  auxBombas * 1730 + 20700);
 }
 
 
