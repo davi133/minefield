@@ -53,19 +53,23 @@ function iniciar_Jogo() {
             pMinas = 10;
         bombas = parseInt(linhas * colunas * pMinas / 100);
         document.getElementById('tileCount').innerHTML = "minas: " + String(bombas).padStart(3, '0');
-        auxBombas = parseInt(linhas * colunas * pMinas / 100);
+        auxBombas = bombas;
 
         gerarTabela(linhas, colunas);
 
         if (parseInt(dificuldade.value) == 1) {
             //modo rivotril
-            let tempo = bombas * 730 + 32700;
+            let tempo = calcularTempoRivotril();
             setTimeOnClock(tempo);
         }
 
 
     }
     pauseClock();
+}
+function calcularTempoRivotril()
+{
+    return auxBombas * 730 + 32700;
 }
 
 
@@ -330,7 +334,7 @@ function fimDeJogo() {
     if (celulas.length === linhas * colunas - auxBombas) {
         jogoEmAndamento = false;
         pauseClock();
-        alert("Você venceu!\nTempo: " + min + ":" + seg + ":" + mili);
+        alert("Você venceu!\nTempo: " + formatTime(gameTime,true));
         xhttp = new XMLHttpRequest();
         if (!xhttp) {
             alert('Não foi possível criar um objeto XMLHttpRequest.');
@@ -342,9 +346,7 @@ function fimDeJogo() {
         xhttp.send('tam_x=' + encodeURIComponent(linhas)
             + '&tam_y=' + encodeURIComponent(colunas)
             + '&qtd_bombas=' + encodeURIComponent(auxBombas)
-            + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
-                ":" + String(seg).padStart(2, '0') +
-                "." + String(mili).padStart(3, '0'))
+            + '&tempo=' + encodeURIComponent("00:" + formatTime(gameTime,true))
             + '&modalidade='+encodeURIComponent((parseInt(dificuldade.value)==0?'N':'R'))
             + '&vitoria=1');
 
@@ -382,9 +384,7 @@ function derrota(cell = null) {
     xhttp.send('tam_x=' + encodeURIComponent(linhas)
         + '&tam_y=' + encodeURIComponent(colunas)
         + '&qtd_bombas=' + encodeURIComponent(auxBombas)
-        + '&tempo=' + encodeURIComponent("00:" + String(min).padStart(2, '0') +
-            ":" + String(seg).padStart(2, '0') +
-            "." + String(mili).padStart(3, '0'))
+        + '&tempo=' + encodeURIComponent("00:" +formatTime(gameTime,true))
         + '&modalidade='+encodeURIComponent((parseInt(dificuldade.value)==0?'N':'R'))
         + '&vitoria=0');
 
@@ -425,83 +425,9 @@ function clampInput(inp, min, max) {
     }
 }
 
-//old Clock functions
-var minutos, segundos, milisegundos, cron;
-//obsoleto
-function start() {
-    pause();
-    cron = setInterval(function timer() {
-        if ((milisegundos += 10) == 1000) {
-            milisegundos = 0;
-            segundos++;
-        }
+//Clock functions
 
-        if (segundos == 60) {
-            segundos = 0;
-            minutos++;
-        }
-        document.getElementById('minutes').innerText = returnData(minutos);
-        document.getElementById('seconds').innerText = returnData(segundos);
-        document.getElementById('milliseconds').innerText = returnData(milisegundos);
-    }, 10);
-}
-//obsoleto
-function startT(input) {
-    pause();
-    var start = Date.now() + input; //o acrescento será uma variável pra determinar o temporizador
-    cron = setInterval(function () {
-
-        milisegundos = start - Date.now();
-        if (milisegundos < 2) {
-
-            mostrarBombas();
-            tabela.onclick = undefined;
-            tabela.oncontextmenu = undefined;
-            alert("Você perdeu!\n O cronômetro zerou!");
-            document.getElementById('bombCount').innerText = "Pontos: 010";
-            milisegundos = 0;
-            pause();
-
-        }
-
-        segundos = parseInt(milisegundos / 1000);
-        minutos = parseInt(segundos / 60);
-        segundos = segundos - minutos * 60;
-
-        milisegundos = milisegundos - (minutos * 60000);
-        milisegundos -= segundos * 1000;
-
-        document.getElementById('minutes').innerText = String(returnData(minutos)).padStart(2, '0');
-        document.getElementById('seconds').innerText = String(returnData(segundos)).padStart(2, '0');
-        document.getElementById('milliseconds').innerText = String(returnData(milisegundos)).padStart(4, '0');
-
-
-
-    }, 10);
-}
-//obsoleto?
-function returnData(input) {
-    return input > 10 ? input : `0${input}`;
-}
-//obsoleto
-function pause() {
-    clearInterval(cron);
-}
-//obsoleto
-function reset() {
-    pause();
-    minutos = 0;
-    segundos = 0;
-    milisegundos = 0;
-    document.getElementById('minutes').innerText = '00';
-    document.getElementById('seconds').innerText = '00';
-    document.getElementById('milliseconds').innerText = '0000';
-}
-
-
-//new Clock functions
-
-var min, seg, mili, cronometro, gameTime = 0;
+var cronometro, gameTime = 0;
 
 function setTimeOnClock(tempo = 0) {
     gameTime = tempo;
@@ -509,9 +435,7 @@ function setTimeOnClock(tempo = 0) {
     if (gameTime < 0) {
         pauseClock();
         gameTime = 0;
-        document.getElementById('minutes').innerText = "00";
-        document.getElementById('seconds').innerText = "00";
-        document.getElementById('milliseconds').innerText = "000";
+        document.getElementById('timer').innerText ="TIME: "+formatTime(0);
 
         derrota();
         return;
@@ -521,10 +445,8 @@ function setTimeOnClock(tempo = 0) {
     min = Math.floor(seg / 60);
     seg = seg % 60;
 
-
-    document.getElementById('minutes').innerText = String(min).padStart(2, '0');
-    document.getElementById('seconds').innerText = String(seg).padStart(2, '0');
-    document.getElementById('milliseconds').innerText = String(mili).padStart(3, '0');
+    document.getElementById('timer').innerText ="TIME: "+formatTime(tempo);
+    
 }
 
 function resumeClock() {
@@ -543,5 +465,29 @@ function resumeClockBackwards() {
 
 function pauseClock() {
     clearInterval(cronometro);
+}
+
+function formatTime(tempo =gameTime, considerarModo = false)
+{
+    
+    var minus=""
+    if (tempo<0)
+    {
+        tempo = tempo*-1;
+        minus="-"
+    }
+
+    if (considerarModo && dificuldade.value==1){
+       tempo = calcularTempoRivotril()-gameTime;//tempo total - tempo restante
+    }
+
+    var mili = tempo % 1000;
+    var seg = Math.floor(tempo / 1000);
+    var min = Math.floor(seg / 60);
+    seg = seg % 60;
+
+    
+    return minus+String(min).padStart(2, '0') + ":"+String(seg).padStart(2, '0')+"."+String(mili).padStart(3, '0');
+
 }
 

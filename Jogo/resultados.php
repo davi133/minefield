@@ -25,10 +25,11 @@ else // apenas inserir resultado
     $tam_x = $_POST['tam_x'];
     $tam_y = $_POST['tam_y'];
     $qtd_bombas = $_POST['qtd_bombas'];
-    $tempo = $_POST['tempo'];
+    $tempo=$_POST['tempo'];
     $modalidade = $_POST['modalidade'];
     $vitoria = $_POST['vitoria'];
 
+   
 
     $sql = 'INSERT INTO resultados(id_jogador, tam_x, tam_y, qtd_bombas, tempo, modalidade, vitoria)
     VALUES (:id_jogador, :tam_x, :tam_y, :qtd_bombas, :tempo,:modalidade, :vitoria)';

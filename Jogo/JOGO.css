@@ -123,7 +123,7 @@ iframe
 
 #timer{
 	
-	width: 168px;
+	width: 148px;
 	font-family:clockFont;
 	font-size:120%;
 	margin:5px;
@@ -334,5 +334,9 @@ iframe
 		  -ms-user-select: none; /* Internet Explorer/Edge */
 			  user-select: none; /* Non-prefixed version, currently
 									supported by Chrome and Opera */
-  }
-  
+}
+
+.coluna_tempo
+{
+	font-size: 80%;
+}

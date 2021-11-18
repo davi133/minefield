@@ -34,7 +34,7 @@ function desenharTabela()
 {
     var hist = document.getElementById("hist");
     hist.innerHTML="";
-    //console.log('bb');
+    
     hist.innerHTML+= "<tr style=\"height:27px;\"> <th>RES</th><th style=\"width:8ch;\">Modo</th> <th>TAMANHO</th>  <th>BOMBAS</th> <th style=\"width:92px;\">TEMPO</th> </tr>";
     
     for (let i=0;i<10;i++)
@@ -56,17 +56,26 @@ function desenharTabela()
             }
             
             var modalidade = historico[i]['modalidade'];
-            //console.log(modalidade);
-            if (modalidade=='N') modalidade="Normal"
-            else modalidade = "Rivotril"
             
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td>"+tempo+"</td> </tr>";
+            if (modalidade=='N') 
+            {
+                modalidade="Normal"
+            }
+            else
+            {
+                modalidade = "Rivotril"
+                tempo= "-"+tempo;
+            }
+           
+            
+            
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td class=\"coluna_tempo\">"+tempo+"</td> </tr>";
         }
         else{
             hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> </tr>";
         }
     }
-    //console.log('cc');
+   
     
     
 

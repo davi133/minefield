@@ -142,9 +142,7 @@ include "../verificarSessao.php"
 				</div>
 				<div style="width: auto;">
 					<form name="form_main">
-						<label id="timer">Time: <span id="minutes">00</span>:
-							<span id="seconds">00</span>:
-							<span id="milliseconds">0000</span>
+						<label id="timer">Time: 
 						</label>
 						<label id="tileCount" class="counter">Minas: 000</label>
 						<label id="bombCount" class="counter" style="width: 120px;display: none;">Pontos: 000</label>
