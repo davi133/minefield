@@ -306,7 +306,7 @@ function verificar(event) {
 
         switch (matriz[linha][coluna]) {
             case -1:
-                //console.log("derrota1");
+                
                 derrota(cell);
                 break;
             case 0:
@@ -357,7 +357,6 @@ function fimDeJogo() {
     return false;
 }
 function derrota(cell = null) {
-    console.log ("teste");
     mostrarBombas();
     tabela.onclick = undefined;
     tabela.oncontextmenu = undefined;
@@ -394,10 +393,9 @@ function derrota(cell = null) {
 function atualizarTabela() {
     
         if (xhttp.readyState === XMLHttpRequest.DONE) {
-            //console.log (xhttp.readyState);
-            //console.log (xhttp.status);
+            
             if (xhttp.status === 200) {
-                //console.log(xhttp.responseText);
+                
                 requisitarHistorico();
                 
             }

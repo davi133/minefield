@@ -12,15 +12,6 @@ $pdo = acessarBanco();
 if (isset($_POST['acao'])) {
 
 
-    if (empty(trim($_POST["username"]))) {
-        $status_cadastro_numerico = 0;
-        $status_cadastro = $username_err = "Digite o usuário";
-    } elseif (!preg_match('/^[a-zA-Z0-9_]+$/', trim($_POST["username"]))) {
-
-        $status_cadastro_numerico = 0;
-        $status_cadastro = $username_err = "O usuário só pode conter número, letras e caracteres especiais";
-    }
-
 
     if (empty(trim($_POST["password"]))) {
         $status_cadastro_numerico = 0;
@@ -35,24 +26,21 @@ if (isset($_POST['acao'])) {
 
     if ($status_cadastro_numerico == 1) {
 
-        $param_username = trim($_POST["username"]);
-        //$param_password = password_hash($password, PASSWORD_DEFAULT); 
+       
         $param_password = trim($_POST["password"]);
         $param_nome = trim($_POST["nome"]);
         $param_email = trim($_POST["email"]);
-        $param_data_de_nascimento = trim($_POST["data"]);
-        $param_cpf = trim($_POST["cpf"]);
-
+        
 
         try {
-                $statement = $pdo->prepare('UPDATE users SET nome_completo = :nome_completo, username = :username, email = :email, senha = :senha,data_de_nascimento = :data_de_nascimento, cpf = :cpf WHERE id= :id');
+                $statement = $pdo->prepare('UPDATE users SET nome_completo = :nome_completo, email = :email, senha = :senha WHERE id= :id');
                 $statement->execute([
                     'nome_completo' => $param_nome,
-                     'username' => $param_username,
+                    
                     'email' => $param_email,
                     'senha' => $param_password,
-                    'data_de_nascimento' => $param_data_de_nascimento,
-                    'cpf' => $param_cpf,
+                   
+                    
                     'id' => $_SESSION['id'],
                 ]);
                 $status_cadastro = "atualizado com sucesso!";
@@ -60,7 +48,7 @@ if (isset($_POST['acao'])) {
         } catch (Exception $e) {
             $status_cadastro_numerico=0;
             $status_cadastro="Algo deu errado :(";
-            echo $e;
+            //echo $e;
         }
     }
 }

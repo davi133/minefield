@@ -2,7 +2,7 @@ var historico;
 
 function requisitarHistorico()
 {
-    //console.log('aa');
+   
     xhttp = new XMLHttpRequest();
         if (!xhttp) {
             alert('Não foi possível criar um objeto XMLHttpRequest.');
@@ -20,7 +20,7 @@ function atualizarHistorico() {
         
         if (xhttp.status === 200) {
             historico = JSON.parse(xhttp.responseText);
-            //console.log(historico[0]);
+            
             desenharTabela();
         }
         else {
