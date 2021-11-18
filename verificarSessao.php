@@ -1,6 +1,4 @@
-<html>
 
-<body>
     <?php
 
 
@@ -9,8 +7,3 @@
             exit;
     }
     ?>
-
-
-</body>
-
-</html>
