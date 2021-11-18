@@ -1,7 +1,6 @@
 <?php
-include "../verificarSessao.php";
-
 session_start();
+include "../verificarSessao.php";
 $username = $password = $nome = $email = $data = $cpf = "";
 $username_err = $password_err = "";
 $status_cadastro = "";
