@@ -158,6 +158,9 @@ include "../verificarSessao.php"
 					<table id="tabela"></table>
 				</div>
 				<button onclick="trapacear()" id="trapacaBotao">Trapacear</button>
+				<br>
+				<br>
+				<center><label style="font-size: 10px;font-family: Arial;">** Clique com o botão direito do mouse para colocar uma bandeira.**</label></center>
 			</div>
 		</div>
 
