@@ -1,6 +1,7 @@
-<?php 
+<?php
 session_start();
-include "../verificarSessao.php"
+include "../verificarSessao.php";
+include "../banco.php";
 
 ?>
 
@@ -33,7 +34,7 @@ include "../verificarSessao.php"
             <tr>
 
                 <th>
-                    Position
+                    Posição
                 </th>
 
                 <th>
@@ -41,69 +42,56 @@ include "../verificarSessao.php"
                 </th>
 
                 <th>
-                    Score
+                    Tamanho do Tabuleiro
                 </th>
 
                 <th>
-                    Wins
+                    Número de bombas
                 </th>
-
                 <th>
-                    Loses
+                    Tempo
                 </th>
 
             </tr>
 
-            <tr>
+            <?php
+            $bd = acessarBanco();
+            $sname = 'localhost';
+            $dbname = "campoMinado";
+            $uname = 'root';
+            $pwd = '';
 
-                <td> POSITION... </td>
-                <td> NICKNAME... </td>
-                <td> SCORE... </td>
-                <td> WINS... </td>
-                <td> LOSES... </td>
+            $con = mysqli_connect($sname, $uname, $pwd);
 
+            mysqli_select_db($con, $dbname);
 
-            </tr>
+            $query = sprintf('SELECT U.username, R.tam_x, R.tam_y, R.qtd_bombas, R.tempo FROM users as U, resultados as R where U.id = R.id_jogador and R.vitoria = 1 order by (R.tam_x * R.tam_y), R.qtd_bombas desc  limit 10');
 
-            <tr>
-                <td> POSITION... </td>
-                <td> NICKNAME... </td>
-                <td> SCORE... </td>
-                <td> WINS... </td>
-                <td> LOSES... </td>
+            $dados = mysqli_query($con, $query) or die(mysqli_error($con));
 
+            $linha = mysqli_fetch_assoc($dados);
 
-            </tr>
+            $total = mysqli_num_rows($dados);
 
-            <tr>
-                <td> POSITION... </td>
-                <td> NICKNAME... </td>
-                <td> SCORE... </td>
-                <td> WINS... </td>
-                <td> LOSES... </td>
-
-
-            </tr>
-
-            <tr>
-                <td> POSITION... </td>
-                <td> NICKNAME... </td>
-                <td> SCORE... </td>
-                <td> WINS... </td>
-                <td> LOSES... </td>
+            if ($total > 0) {
+                do {
+                    $cont = 1;
+            ?>  
+                   
+                    <tr>
+                    <td><?= $cont; ?> </td>
+                    <td> <?= $linha['username'] ?></td>
+                    <td> <?= $linha['tam_x'] * $linha['tam_y'] ?></td>
+                    <td> <?= $linha['qtd_bombas'] ?></td>
+                    <td> <?= $linha['tempo'] ?></td>
+                    </tr>
+            <?php
+                     $cont++;
+                } while ($linha = mysqli_fetch_assoc($dados));
+            }
 
 
-            </tr>
-
-            <tr>
-                <td> POSITION... </td>
-                <td> NICKNAME... </td>
-                <td> SCORE... </td>
-                <td> WINS... </td>
-                <td> LOSES... </td>
-
-
-            </tr>
+            ?>
         </table>
     </div>
 </body>

@@ -355,7 +355,7 @@ function fimDeJogo() {
     return false;
 }
 function derrota(cell = null) {
-
+    console.log ("teste");
     mostrarBombas();
     tabela.onclick = undefined;
     tabela.oncontextmenu = undefined;
