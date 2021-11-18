@@ -157,10 +157,8 @@ include "../verificarSessao.php"
 				<div style="clear: both;" id="OJogo">
 					<table id="tabela"></table>
 				</div>
+				<label style="display:inline-block;font-size:90%">*Use o botão direito do mouse para marcar bombas</label>
 				<button onclick="trapacear()" id="trapacaBotao">Trapacear</button>
-				<br>
-				<br>
-				<center><label style="font-size: 10px;font-family: Arial;">** Clique com o botão direito do mouse para colocar uma bandeira.**</label></center>
 			</div>
 		</div>
 

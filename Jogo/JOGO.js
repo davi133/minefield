@@ -21,7 +21,7 @@ function iniciar_Jogo() {
 
 
     document.getElementById("gameWindow").style.width = (colunas * 29 + 20 + 50) + "px";
-    document.getElementById("gameWindow").style.height = (linhas * 29 + 118) + "px";
+    document.getElementById("gameWindow").style.height = (linhas * 29 + 118+40) + "px";
     document.getElementById("tabela").style = "cursor: pointer";
 
     if (linhas == null || linhas <= 0 || colunas == null || colunas <= 0 || pMinas == null || pMinas <= 0) {
