@@ -1,7 +1,7 @@
 <?php
 session_start();
-include "../verificarSessao.php";
 include "../banco.php";
+include "../verificarSessao.php";
 
 function formatTime($tempo,$modo)
 {
