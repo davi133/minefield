@@ -30,68 +30,110 @@ include "../banco.php";
         </div>
         <br>
 
+
+         <?php
+            $pdo = acessarBanco();
+            
+            $statement = $pdo->prepare("SELECT U.username, R.tam_x, R.tam_y, R.qtd_bombas, R.tempo FROM users AS U, resultados AS R WHERE U.id = R.id_jogador  AND 
+                R.modalidade <> :modalidade AND R.vitoria = :vitoria order by (R.tam_x * R.tam_y) DESC, R.qtd_bombas DESC LIMIT 10");
+
+
+
+         $statement->execute([
+                    'vitoria' => 1,
+                    'modalidade' => "R",
+                ]);
+
+
+
+          $cont = 1;
+            ?>
+
+
+ 
+   
         <table id="historico">
             <tr>
 
                 <th>
                     Posição
+
                 </th>
 
                 <th>
                     Nickname
                 </th>
 
-                <th>
-                    Tamanho do Tabuleiro
+
+
+ <th>
+                    Tamanho do Tabuleiro X
                 </th>
 
-                <th>
+
+<th>
+                    Tamanho do Tabuleiro Y
+                </th>
+
+
+ <th>
                     Número de bombas
                 </th>
-                <th>
+
+
+                 <th>
                     Tempo
                 </th>
 
-            </tr>
+                  </tr>
 
-            <?php
-            $bd = acessarBanco();
-            $sname = 'localhost';
-            $dbname = "campoMinado";
-            $uname = 'root';
-            $pwd = '';
-
-            $con = mysqli_connect($sname, $uname, $pwd);
-
-            mysqli_select_db($con, $dbname);
-
-            $query = sprintf('SELECT U.username, R.tam_x, R.tam_y, R.qtd_bombas, R.tempo FROM users as U, resultados as R where U.id = R.id_jogador and R.vitoria = 1 order by (R.tam_x * R.tam_y), R.qtd_bombas desc  limit 10');
-
-            $dados = mysqli_query($con, $query) or die(mysqli_error($con));
-
-            $linha = mysqli_fetch_assoc($dados);
-
-            $total = mysqli_num_rows($dados);
-
-            if ($total > 0) {
-                do {
-                    $cont = 1;
-            ?>  
-                   
-                    <tr>
-                    <td><?= $cont; ?> </td>
-                    <td> <?= $linha['username'] ?></td>
-                    <td> <?= $linha['tam_x'] * $linha['tam_y'] ?></td>
-                    <td> <?= $linha['qtd_bombas'] ?></td>
-                    <td> <?= $linha['tempo'] ?></td>
-                    </tr>
-            <?php
-                     $cont++;
-                } while ($linha = mysqli_fetch_assoc($dados));
-            }
+                  <tr>
 
 
-            ?>
+  <?php while($row = $statement->fetch(PDO::FETCH_ASSOC)) : ?>                  
+
+<td>
+                <?php  echo $cont; ?> 
+                </td>
+
+                <td>
+                <?php echo htmlspecialchars($row['username']); ?>
+                </td>
+
+               
+
+
+                 <td>
+                <?php echo htmlspecialchars($row['tam_x']); ?>
+                </td>
+
+
+
+
+
+                 <td>
+                <?php echo htmlspecialchars($row['tam_y']); ?>
+                </td>
+               
+
+                <td>
+
+                    <?php echo htmlspecialchars($row['qtd_bombas']); ?>
+                </td>
+
+
+               
+
+                 <td>
+
+                    <?php echo htmlspecialchars($row['tempo']); ?>
+                        
+                </td>
+
+          </tr>
+<?php  $cont ++; ?>          
+<?php endwhile; ?>
+           
         </table>
     </div>
 </body>
