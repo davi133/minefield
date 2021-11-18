@@ -96,7 +96,14 @@ if (isset($_POST['acao'])) {
     <link rel="shortcut icon" href="../icon.png" type="image/x-icon">
     <link rel="stylesheet" href="../estilo_basico.css">
     <script src="cadastro.js"></script>
-    <!--link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"-->
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.0/jquery.mask.js"></script>
+    <script>
+    $(document).ready(function () { 
+        var $cpf = $("#cpf");
+        $cpf.mask('000.000.000-00', {reverse: true});
+    });
+    </script>
 </head>
 
 <body style="background-color: #E9E7D8;">
@@ -146,7 +153,7 @@ if (isset($_POST['acao'])) {
 
         <label>CPF:
             <br>
-            <input type="text" name="cpf" placeholder="000.000.000-00"></label>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00"></label>
         <br><br><br>
 
         <input type="submit" value="Cadastrar" name="acao">
