@@ -60,7 +60,8 @@ include "../verificarSessao.php"
 				</select>
 				<br />
 				<br />
-
+				<center><label style="font-size: 60%;font-family:Arial, Helvetica, sans-serif; font-weight: bolder;">Clique com o botão direito do mouse para colocar uma bandeira.</label></center>
+				<br>
 				<button onclick="registerEvents();" id="botaolink">Começar</button>
 
 
@@ -157,8 +158,9 @@ include "../verificarSessao.php"
 				<div style="clear: both;" id="OJogo">
 					<table id="tabela"></table>
 				</div>
-				<label style="display:inline-block;font-size:90%">*Use o botão direito do mouse para marcar bombas</label>
 				<button onclick="trapacear()" id="trapacaBotao">Trapacear</button>
+				<br>
+				<br>
 			</div>
 		</div>
 
