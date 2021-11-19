@@ -14,10 +14,6 @@ if (isset($_POST['acao'])) {
     if (empty(trim($_POST["username"]))) {
         $status_cadastro_numerico = 0;
         $status_cadastro = $username_err = "Digite o usuário";
-    } elseif (!preg_match('/^[a-zA-Z0-9_]+$/', trim($_POST["username"]))) {
-
-        $status_cadastro_numerico = 0;
-        $status_cadastro = $username_err = "O usuário só pode conter número, letras e caracteres especiais";
     }
 
 
