@@ -135,7 +135,7 @@ if (isset($_POST['acao'])) {
 
         <label>CPF:
             <br>
-            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" value="<?php echo $row['cpf']; ?>"disabled></label>
+            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" value="<?php echo $row['cpf']; ?>" disabled></label>
         <br><br><br>
 
         <input type="submit" value="Alterar perfil" name="acao">
