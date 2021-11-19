@@ -297,7 +297,7 @@ function verificar(event) {
                 resumeClock();
             }
             else {
-                let tempo = bombas * 730 + 32700;
+                let tempo = calcularTempoRivotril();
                 setTimeOnClock(tempo);
                 resumeClockBackwards();
             }
