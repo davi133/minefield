@@ -69,10 +69,10 @@ function desenharTabela()
            
             
             
-            hist.innerHTML+= "<tr style=\"height:60px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td class=\"coluna_tempo\">"+tempo+"</td> <td>"+dataAtual+"</td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:45px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td class=\"coluna_tempo\">"+tempo+"</td> <td>"+dataAtual+"</td> </tr>";
         }
         else{
-            hist.innerHTML+= "<tr style=\"height:60px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> <td></td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:45px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> <td></td> </tr>";
         }
     }
    
