@@ -69,7 +69,7 @@ if (isset($_POST['acao'])) {
 		$_GET['AQUI']='profile';
 		include '../nav.php';
 	?>
-</nav>
+
 
 <br>
 <br>
