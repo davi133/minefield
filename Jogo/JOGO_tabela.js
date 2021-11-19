@@ -35,7 +35,7 @@ function desenharTabela()
     var hist = document.getElementById("hist");
     hist.innerHTML="";
     
-    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>Res</th><th style=\"width:50px;\">Modo</th> <th>tamanho</th>  <th>bombas</th> <th style=\"width:65px;\">TEMPO</th> </tr>";
+    hist.innerHTML+= "<tr style=\"height:27px;\"> <th>Res</th><th style=\"width:50px;\">Modo</th> <th>tamanho</th>  <th>bombas</th> <th style=\"width:55px;\">tempo</th> <th style=\"width:95px;\">data</th> </tr>";
     
     for (let i=0;i<10;i++)
     {
@@ -44,7 +44,7 @@ function desenharTabela()
             var res = historico[i]['vitoria']==1?'&#x2705':'&#x26D4';
             var tam = ""+historico[i]['tam_x'] +"x"+historico[i]['tam_y'];
             var bomb = ""+historico[i]['qtd_bombas'];
-            
+            var dataAtual = historico[i]['dataAtual'];
             var tempo = historico[i]['tempo'];
             if (tempo.substring(3,5)=="00")
             {
@@ -69,10 +69,10 @@ function desenharTabela()
            
             
             
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td class=\"coluna_tempo\">"+tempo+"</td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td style=\"font-size:16px\">"+res+"</td><td>"+modalidade+"</td>  <td>"+tam+"</td>  <td>"+bomb+"</td> <td class=\"coluna_tempo\">"+tempo+"</td> <td>"+dataAtual+"</td> </tr>";
         }
         else{
-            hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> </tr>";
+            hist.innerHTML+= "<tr style=\"height:27px;\"> <td></td><td></td> <td></td>  <td></td> <td></td> <td></td> </tr>";
         }
     }
    

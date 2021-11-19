@@ -28,11 +28,12 @@ else // apenas inserir resultado
     $tempo=$_POST['tempo'];
     $modalidade = $_POST['modalidade'];
     $vitoria = $_POST['vitoria'];
-
+    date_default_timezone_set('America/Cuiaba');
+    $dataAtual = date("d-m-Y H:i:s"); 
    
 
-    $sql = 'INSERT INTO resultados(id_jogador, tam_x, tam_y, qtd_bombas, tempo, modalidade, vitoria)
-    VALUES (:id_jogador, :tam_x, :tam_y, :qtd_bombas, :tempo,:modalidade, :vitoria)';
+    $sql = 'INSERT INTO resultados(id_jogador, tam_x, tam_y, qtd_bombas, tempo, modalidade, vitoria, dataAtual)
+    VALUES (:id_jogador, :tam_x, :tam_y, :qtd_bombas, :tempo,:modalidade, :vitoria, :dataAtual)';
 
     try {
         $query = $bd->prepare($sql);
@@ -43,14 +44,18 @@ else // apenas inserir resultado
         $query->bindValue(':tempo', $tempo, PDO::PARAM_STR);
         $query->bindValue(':modalidade', $modalidade, PDO::PARAM_STR);
         $query->bindValue(':vitoria', $vitoria, PDO::PARAM_STR);
+        $query->bindValue(':dataAtual', $dataAtual, PDO::PARAM_STR);
+        
+
 
         $result = "";
         if ($query->execute()) {
             $result = "sucesso";
         } else {
+
             $result = "fracasso";
         }
-        $array = ['result' => $result, 'sizex' => $tam_x, 'sizey' => $tam_y, 'bombas' => $qtd_bombas, 'vitoria' => $vitoria,'modalidade'=>$modalidade, 'tempo' => $tempo];
+        $array = ['result' => $result, 'sizex' => $tam_x, 'sizey' => $tam_y, 'bombas' => $qtd_bombas, 'vitoria' => $vitoria,'modalidade'=>$modalidade, 'tempo' => $tempo, 'dataAtual' => $dataAtual];
         echo json_encode($array);
     } catch (Exception $e) {
         echo $e->getMessage();

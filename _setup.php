@@ -105,7 +105,8 @@ try {
                 qtd_bombas SMALLINT NOT NULL,
                 tempo TIME(3) NOT NULL DEFAULT \'00:00:00.000\',
                 modalidade VARCHAR(1) NOT NULL DEFAULT \'N\', 
-                vitoria TINYINT NOT NULL
+                vitoria TINYINT NOT NULL,
+                dataAtual VARCHAR(50) NOT NULL
             );');
         } catch (PDOException $e) {
             echo 'algo deu errado<br/><br/>';
